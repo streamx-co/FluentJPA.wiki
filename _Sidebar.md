@@ -1,21 +1,21 @@
 **Getting Started**
 
-* [Setup](Setup)
-* [Concept](Concept)
-* [Data Types](DataTypes)
-* [Entities & Tuples](Entities)
-* [Sub Queries](SubQueries) <!-- * [First Query](FirstQuery) -->
-* [JPA Integration](JPAIntegration)
-* [Java Language Support](Java-Support)
-* [Directives](Directives) <!-- including operators -->
-* [Library](Library)
-* [Returning Results](Results)
-* [JPA Repository](JpaRepository)
+* [[Setup]]
+* [[Concept]]
+* [[Data Types]]
+* [[Entities & Tuples]]
+* [[Sub Queries]] <!-- * [First Query](FirstQuery) -->
+* [[JPA Integration]]
+* [[Java Language Support]]
+* [[Directives]] <!-- including operators -->
+* [[Library]]
+* [[Returning Results]]
+* [[JPA Repository]]
 
 **Examples**
 
 * [Fundamentals](postgresqltutorial/Fundamentals)
-* [Sub Query](postgresqltutorial/SubQueries)
+* [Sub Query](postgresqltutorial/Sub-Queries)
 
 **Basic SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) Statements**
 
