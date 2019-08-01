@@ -8,7 +8,7 @@ We will explain the `subQuery()` usage by going side-by-side with [postgresqltut
 ## Introduction to sub query
 -->
 There are many SQL tutorials out there. They make a good job reviewing SQL from the very basic to advanced functionality. We have chosen one of such [tutorials](http://www.postgresqltutorial.com) and wrote most interesting SQL samples from there in FluentJPA (skipping repeating stuff). So we suggest to open the original tutorial side-by-side and compare. Each topic below is a link to the relevant tutorial page; search the label above the sample. Have fun comparing!
-> JPA mappings (Model) is declared [here](PGTutorialModel).
+> JPA mappings (Model) is declared [here](PGTutorial-Model).
 
 ## [PostgreSQL Subquery](http://www.postgresqltutorial.com/postgresql-subquery/)
 
