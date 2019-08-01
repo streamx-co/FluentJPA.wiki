@@ -1,5 +1,3 @@
-# Java Support
-
 ## Java Language Support
 
 Most of the functionality is supported. Easier to list what does not work:
