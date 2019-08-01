@@ -36,7 +36,8 @@ public List<X> myMethod(List<String> names) {
 private static void customFunction(Table1 t1, List<String> names) {
     selectAll(t1);                                       // nested custom function call
     boolean containsName = names.contains(t1.getName()); // variable
-    WHERE(t1.getP1() + 5 < t1.getP2() || containsName);  // type-safe expression of any complexity
+    WHERE(t1.getP1() + 5 < t1.getP2() || containsName);  // type-safe expression
+                                                         // of any complexity
 }
 ```
 
