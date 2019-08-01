@@ -85,7 +85,8 @@ FluentJPA.SQL((Inventory inv,
 
     SELECT(inv);
     FROM(inv).JOIN(rental).ON(rental.getInventory() == inv);
-    WHERE(BETWEEN(rental.getReturnDate(), DATE.literal("2005-05-29"), DATE.literal("2005-05-30")));
+    WHERE(BETWEEN(rental.getReturnDate(), DATE.literal("2005-05-29"), 
+                                          DATE.literal("2005-05-30")));
 });
 ```
 
@@ -141,7 +142,7 @@ FluentJPA.SQL((Film film) -> {
     SELECT(film);
     FROM(film);
     WHERE(IN(film.getId(), collect(returned, returned.getFilm().getId())));
-    //                     ^^^^^^^--- returns a ready to use projection as a Java Collection
+    //                     ^^^^^^^- returns a ready to use projection as a Java Collection
 });
 ```
 
