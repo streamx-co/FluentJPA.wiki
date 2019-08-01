@@ -1,5 +1,3 @@
-# Sub Query
-
 <!--
 One of the most comprehensive summaries of sub-query use cases is provided in [MySQL docs](https://dev.mysql.com/doc/refman/8.0/en/subqueries.html). In simple words it's a query inside a query. And the outer query can use the results of the inner one.
 
