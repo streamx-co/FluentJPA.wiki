@@ -1,6 +1,6 @@
 **Getting Started**
 
-* [Setup](Setup.md)
+* [Setup](Setup)
 * [Concept](Concept.md)
 * [Data Types](DataTypes.md)
 * [Entities & Tuples](Entities.md)
