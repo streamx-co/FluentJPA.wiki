@@ -1,5 +1,3 @@
-# PGTutorial Model
-
 ```java
 import java.util.Date;
 
