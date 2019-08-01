@@ -3,14 +3,14 @@
 <!--
 One of the most comprehensive summaries of sub-query use cases is provided in [MySQL docs](https://dev.mysql.com/doc/refman/8.0/en/subqueries.html). In simple words it's a query inside a query. And the outer query can use the results of the inner one.
 
-In FluentJPA sub-query is created by calling `subQuery()` *directive*. `subQuery()` directive behaves similarly to [`FluentJPA.SQL()`](Concept.md), just `FluentJPA.SQL()` is the "root". `subQuery()` can be nested within another `subQuery()` unfinitely.
+In FluentJPA sub-query is created by calling `subQuery()` *directive*. `subQuery()` directive behaves similarly to [`FluentJPA.SQL()`](Concept), just `FluentJPA.SQL()` is the "root". `subQuery()` can be nested within another `subQuery()` unfinitely.
 
 We will explain the `subQuery()` usage by going side-by-side with [postgresqltutorial's sub-query tutorial](http://www.postgresqltutorial.com/postgresql-subquery/). FluentJPA queries will be given in the same order as their SQL appears in the tutorial.
 
 ## Introduction to sub query
 -->
 There are many SQL tutorials out there. They make a good job reviewing SQL from the very basic to advanced functionality. We have chosen one of such [tutorials](http://www.postgresqltutorial.com) and wrote most interesting SQL samples from there in FluentJPA (skipping repeating stuff). So we suggest to open the original tutorial side-by-side and compare. Each topic below is a link to the relevant tutorial page; search the label above the sample. Have fun comparing!
-> JPA mappings (Model) is declared [here](PGTutorialModel.md).
+> JPA mappings (Model) is declared [here](PGTutorialModel).
 
 ## [PostgreSQL Subquery](http://www.postgresqltutorial.com/postgresql-subquery/)
 
@@ -24,7 +24,7 @@ FluentJPA.SQL((Film film) -> {
 });
 ```
 
-with use of the [Library](Library.md), the same can be written in one line:
+with use of the [Library](Library), the same can be written in one line:
 
 ```java
 FluentJPA.SQL((Film film) -> {
@@ -133,7 +133,7 @@ FluentJPA.SQL(() -> {
 });
 ```
 
-Projection is a so common operation, FluentJPA provides it builtin by `collect()` [Library](Library.md) method. So we can write:
+Projection is a so common operation, FluentJPA provides it builtin by `collect()` [Library](Library) method. So we can write:
 
 ```java
 FluentJPA.SQL((Film film) -> {

@@ -55,7 +55,7 @@ public interface MyProjectDataTypes {
 }
 ```
 
-Now, provided `MyProjectDataTypes` is added to [static imports](Setup.md#Static%20imports), we can write a query like this:
+Now, provided `MyProjectDataTypes` is added to [static imports](Setup#Static%20imports), we can write a query like this:
 
 ```java
 FluentQuery query = FluentJPA.SQL((CrunchbaseCompany c) -> {

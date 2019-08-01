@@ -1,43 +1,43 @@
 **Getting Started**
 
 * [Setup](Setup)
-* [Concept](Concept.md)
-* [Data Types](DataTypes.md)
-* [Entities & Tuples](Entities.md)
-* [Sub Queries](SubQueries.md) <!-- * [First Query](FirstQuery.md) -->
-* [JPA Integration](JPAIntegration.md)
-* [Java Language Support](JavaSupport.md)
-* [Directives](Directives.md) <!-- including operators -->
-* [Library](Library.md)
-* [Returning Results](Results.md)
-* [JPA Repository](JpaRepository.md)
+* [Concept](Concept)
+* [Data Types](DataTypes)
+* [Entities & Tuples](Entities)
+* [Sub Queries](SubQueries) <!-- * [First Query](FirstQuery) -->
+* [JPA Integration](JPAIntegration)
+* [Java Language Support](JavaSupport)
+* [Directives](Directives) <!-- including operators -->
+* [Library](Library)
+* [Returning Results](Results)
+* [JPA Repository](JpaRepository)
 
 **Examples**
 
-* [Fundamentals](postgresqltutorial/Fundamentals.md)
-* [Sub Query](postgresqltutorial/SubQueries.md)
+* [Fundamentals](postgresqltutorial/Fundamentals)
+* [Sub Query](postgresqltutorial/SubQueries)
 
 **Basic SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) Statements**
 
-* [General](GeneralSQL.md)
-* [SELECT](SELECT.md)
-* [INSERT](INSERT.md)
-* [UPDATE](UPDATE.md)
-* [DELETE](DELETE.md)
-* [MERGE](MERGE.md)
+* [General](GeneralSQL)
+* [SELECT](SELECT)
+* [INSERT](INSERT)
+* [UPDATE](UPDATE)
+* [DELETE](DELETE)
+* [MERGE](MERGE)
 
 **Advanced SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) Statements**
 
-* [Common Table Expressions (WITH Clause)](CTE.md)
-* [Window Functions (OVER Clause)](Window.md)
-* [Aggregate Expressions](AggregateExpressions.md)
+* [Common Table Expressions (WITH Clause)](CTE)
+* [Window Functions (OVER Clause)](Window)
+* [Aggregate Expressions](AggregateExpressions)
 
 **Extensibility**
 
-* [General](GeneralExtensibility.md)
-* [Vendor Specific SQL](VendorSQL.md)
+* [General](GeneralExtensibility)
+* [Vendor Specific SQL](VendorSQL)
 
 **Licensing**
 
-* [License Information](LicenseInfo.md)
-* [Commercial Usage](Commercial.md)
+* [License Information](LicenseInfo)
+* [Commercial Usage](Commercial)

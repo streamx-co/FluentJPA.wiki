@@ -38,7 +38,7 @@ This is an "entry-point" method to the FluentJPA. It accepts a Java lambda and t
   ORDER BY t0.store_id, t0.manager_id
   ```
 
-* Finally, `FluentQuery` instance lets create a standard JPA Query instance (see [JPA Integration](JPAIntegration.md) for details):
+* Finally, `FluentQuery` instance lets create a standard JPA Query instance (see [JPA Integration](JPAIntegration) for details):
 
   ```java
   TypedQuery<X> typedQuery = query.createQuery(entityManager, <X>.class);
@@ -48,13 +48,13 @@ This is an "entry-point" method to the FluentJPA. It accepts a Java lambda and t
 
 ## SQL Support
 
-FluentSQL declares most of the standard SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) including extensions provided by the 4 most popular databases, see [static imports](Setup.md). Explore examples of **Basic/Advanced SQL DML Statements** from the sidebar
+FluentSQL declares most of the standard SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) including extensions provided by the 4 most popular databases, see [static imports](Setup). Explore examples of **Basic/Advanced SQL DML Statements** from the sidebar
 
 * All functions mapped to SQL counterparts follow SQL naming convention - capitals with underscores as delimiters.
-* All the helper functions follow standard Java naming convention. They are either [Library](Library.md) methods or [Directives](Directives.md).
+* All the helper functions follow standard Java naming convention. They are either [Library](Library) methods or [Directives](Directives).
 
 ## Java Support
 
-Most of the Java language is supported, see [Java Language Support](JavaSupport.md)
+Most of the Java language is supported, see [Java Language Support](JavaSupport)
 
 > FluentJPA lets you create SQL with the same coding quality standards as rest of your code

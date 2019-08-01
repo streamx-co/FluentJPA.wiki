@@ -36,9 +36,9 @@ In addition, depending on your database vendor, one of those should be added as 
 Follow the link above and proceed with provided install instructions.
 Though not strictly required, greatly helps by removing the [boilerplate code](https://en.wikipedia.org/wiki/Boilerplate_code) needed for entity declarations. Throughout this book all the entities will be declared with the help of lombok.
 
-## [Data Types](DataTypes.md)
+## [Data Types](DataTypes)
 
-Mapping between Java and SQL type system is not trivial. Please [read](DataTypes.md) the FluentJPA [solution](DataTypes.md) to the problem.
+Mapping between Java and SQL type system is not trivial. Please [read](DataTypes) the FluentJPA [solution](DataTypes) to the problem.
 
 ## Method Coloring
 

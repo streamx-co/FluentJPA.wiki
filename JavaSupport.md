@@ -13,8 +13,8 @@ Most of the functionality is supported. Easier to list what does not work:
 Functions that can be called are either:
 
 * "mapped" (provided by the DB vendor or custom stored procedures) - those are marked with `@Function` annotation
-* [Directives](Directives.md) - FluentJPA special functions
-* [Library](Library.md) - actually those are builtin [Custom Functions](#Custom%20Functions%20and%20Variables)
+* [Directives](Directives) - FluentJPA special functions
+* [Library](Library) - actually those are builtin [Custom Functions](#Custom%20Functions%20and%20Variables)
 * [Builtin Mappings](#Builtin%20Mappings) and [Custom Mappings](#Custom%20Mappings)
 
 ## Custom Functions and Variables
