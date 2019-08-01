@@ -17,7 +17,7 @@
     }
     ```
 
-> **Implementation tip**: when working with [Sub Queries](SubQueries), we need a tuple per sub query. In other words many of them. In order to not pollute packages, they can be grouped inside an interface, like this:
+> **Implementation tip**: when working with [Sub Queries](Sub-Queries), we need a tuple per sub query. In other words many of them. In order to not pollute packages, they can be grouped inside an interface, like this:
 
 ```java
 public interface ModeComTutorialTypes {

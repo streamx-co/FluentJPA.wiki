@@ -1,8 +1,6 @@
-## Java Language Support
+Most of the functionality is supported. Easier to list what is not:
 
-Most of the functionality is supported. Easier to list what does not work:
-
-* Conditional logic (`if` or `?:`) - use `CASE\WHEN` or `IIF` instead. May be you you don't need the logic to be in SQL?
+* Conditional logic (`if` or `?:`) - use `CASE\WHEN` or `IIF` instead.
 * Loops (`for` or `while`). We understand it's a limitation in some cases. Working on a solution.
 * `switch` statement.
 * `try/catch/finally` constructs.
@@ -12,13 +10,13 @@ Functions that can be called are either:
 
 * "mapped" (provided by the DB vendor or custom stored procedures) - those are marked with `@Function` annotation
 * [Directives](Directives) - FluentJPA special functions
-* [Library](Library) - actually those are builtin [Custom Functions](#Custom%20Functions%20and%20Variables)
-* [Builtin Mappings](#Builtin%20Mappings) and [Custom Mappings](#Custom%20Mappings)
+* [Library](Library) - actually those are builtin [Custom Functions](#custom-functions-and-variables)
+* [Builtin Mappings](#builtin-mappings) and [Custom Mappings](#custom-mappings)
 
 ## Custom Functions and Variables
 
-Just works with a small constraint: functions must be either static or interface default. Once your function meets the [Java Language Support](#Java%20Language%20Support) standards above, you can have them as many as you want; call one another etc.  
-Example (refactoring the [Builtin Mappings](#Builtin%20Mappings)):
+Just works with a small constraint: functions must be either static or interface default. Once your function meets the [Java Language Support](#) standards above, you can have them as many as you want; call one another etc.  
+Example (refactoring the [Builtin Mappings](#builtin-mappings)):
 
 ```java
 public List<X> myMethod(List<String> names) {
@@ -45,7 +43,7 @@ private static void customFunction(Table1 t1, List<String> names) {
 
 ## Parameters
 
-Just works. Simply use parameters inside your code and FluentJPA will do the rest - identify them and register using [Query.setParameter()](https://docs.oracle.com/javaee/6/api/javax/persistence/Query.html#setParameter(int,%20java.lang.Object)). See an example with `names` parameter in [Builtin Mappings](#Builtin%20Mappings) below.  
+Just works. Simply use parameters inside your code and FluentJPA will do the rest - identify them and register using [Query.setParameter()](https://docs.oracle.com/javaee/6/api/javax/persistence/Query.html#setParameter(int,%20java.lang.Object)). See an example with `names` parameter in [Builtin Mappings](#builtin-mappings) below.  
 > **Note**, FluentJPA does not differentiate between parameters and local variables declared before the call to `FluentJPA.SQL()` and used inside it.
 
 ## Builtin Mappings

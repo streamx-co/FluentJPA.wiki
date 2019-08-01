@@ -1,5 +1,3 @@
-# Setup
-
 ## Add the following dependencies to your project:
 
   [![Maven Central](https://img.shields.io/maven-central/v/com.trigersoft/jaque.svg?label=fluent-jpa)](https://search.maven.org/search?q=g:%22com.trigersoft%22%20AND%20a:%22jaque%22)

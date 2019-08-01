@@ -1,5 +1,3 @@
-# JPA Integration
-
 * JPA assumes that once the model is mapped, the user fully abstracts the database and works on Java classes level only. FluentJPA fully follows this concept. It reads all the JPA mapping annotations and generates correct Table and Column names, join associations, etc.
     For example, given 2 entities `Employee` and `Department` and a query like this:
 
