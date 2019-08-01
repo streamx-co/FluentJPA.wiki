@@ -15,7 +15,8 @@
 * When the `FluentQuery` instance is created, the next step is creating a JPA Query and executing it:
 
     ```java
-    query.createQuery(entityManager, <X>.class).getResultList(); // or getSingleResult() / executeUpdate()
+    query.createQuery(entityManager, <X>.class).getResultList(); // or getSingleResult()
+                                                                 // or executeUpdate()
     ```
 
     Since FluentJPA works via JPA pipeline (under the hood it calls [entityManager.createNativeQuery](https://docs.oracle.com/javaee/7/api/javax/persistence/EntityManager.html#createNativeQuery-java.lang.String-java.lang.Class-)), it's fully integrated with it (configuration, synchronization, transaction, etc). Also, returned entities enter the persistence context (as read-only). See [Returning Results](Results) for more details.
