@@ -6,7 +6,7 @@
 * [Entities & Tuples](Entities)
 * [Sub Queries](SubQueries) <!-- * [First Query](FirstQuery) -->
 * [JPA Integration](JPAIntegration)
-* [Java Language Support](JavaSupport)
+* [Java Language Support](Java Support)
 * [Directives](Directives) <!-- including operators -->
 * [Library](Library)
 * [Returning Results](Results)
