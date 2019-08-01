@@ -1,5 +1,3 @@
-# Data Types
-
 SQL data types are a tricky thing, especially when considering mapping them to Java.
 
 1. Supported types and names are different between vendors.
