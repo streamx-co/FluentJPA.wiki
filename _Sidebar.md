@@ -14,17 +14,17 @@
 
 **Examples**
 
-* [Fundamentals](postgresqltutorial/Fundamentals)
-* [Sub Query](postgresqltutorial/Sub-Queries)
+* [[Fundamentals]]
+* [[Sub Query]]
 
 **Basic SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) Statements**
 
 * [General](GeneralSQL)
-* [SELECT](SELECT)
-* [INSERT](INSERT)
-* [UPDATE](UPDATE)
-* [DELETE](DELETE)
-* [MERGE](MERGE)
+* [[SELECT]]
+* [[INSERT]]
+* [[UPDATE]]
+* [[DELETE]]
+* [[MERGE]]
 
 **Advanced SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) Statements**
 
