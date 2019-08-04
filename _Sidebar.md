@@ -1,7 +1,7 @@
 **Getting Started**
 
+* [[Introduction|Home]]
 * [[Setup]]
-* [[Concept]]
 * [[Data Types]]
 * [Entities & Tuples](Entities-&-Tuples)
 * [[Sub Queries]] <!-- * [First Query](FirstQuery) -->
@@ -28,16 +28,16 @@
 
 **Advanced SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) Statements**
 
-* [Common Table Expressions (WITH Clause)](CTE)
-* [Window Functions (OVER Clause)](Window)
-* [Aggregate Expressions](AggregateExpressions)
+* [Common Table Expressions (WITH Clause)|Common Table Expressions]]
+* [[Window Functions (OVER Clause)|Window Functions]]
+* [[Aggregate Expressions]]
 
 **Extensibility**
 
-* [General](GeneralExtensibility)
-* [Vendor Specific SQL](VendorSQL)
+* [General|Extensibility]]
+* [[Vendor Specific SQL]]
 
 **Licensing**
 
-* [License Information](LicenseInfo)
-* [Commercial Usage](Commercial)
+* [[License Information]]
+* [[Commercial Usage]]
