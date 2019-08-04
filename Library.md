@@ -66,7 +66,7 @@ static void selectMany(Object tableRef,
 
 ## Operators
 
-Unfortunately Java operators are neither generic nor extensible. For example, comparison and mathematic operators are defined on primitives and numbers. In SQL it's not always the case. FluentJPA provides a library of [operators](https://github.com/streamx-co/FluentSQLGrammar/blob/master/src/main/java/co/streamx/fluent/SQL/Operators.java) as functions. When they are translated to SQL a correct symbol and expression is generated.
+Unfortunately Java operators are neither generic nor extensible. For example, comparison and mathematic operators are defined on primitives and numbers only. In SQL it's not always the case. FluentJPA provides a library of [operators](https://github.com/streamx-co/FluentSQLGrammar/blob/master/src/main/java/co/streamx/fluent/SQL/Operators.java) as functions. When they are translated to SQL a correct symbol and expression are generated.
 
 Examples of usage:
 

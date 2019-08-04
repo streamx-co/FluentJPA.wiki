@@ -22,7 +22,7 @@ FluentJPA.SQL((Film film) -> {
 });
 ```
 
-with use of the [Library](Library), the same can be written in one line:
+with use of the [Library](Library#pick), the same can be written in one line:
 
 ```java
 FluentJPA.SQL((Film film) -> {
@@ -132,7 +132,7 @@ FluentJPA.SQL(() -> {
 });
 ```
 
-Projection is a so common operation, FluentJPA provides it builtin by `collect()` [Library](Library) method. So we can write:
+Projection is a so common operation, FluentJPA provides it builtin by `collect()` [Library method](Library#collect). So we can write:
 
 ```java
 FluentJPA.SQL((Film film) -> {
