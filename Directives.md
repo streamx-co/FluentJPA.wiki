@@ -13,7 +13,7 @@ FluentJPA exposes several special methods to close semantic gaps between Java an
 
 ## Selected Detailed Descriptions
 
-### alias
+### alias()
 
 #### Column Aliases
 
@@ -65,10 +65,10 @@ GROUP(BY(catId), BY(catName));
 
 #### Table Alias
 
-Is not required in FluentJPA since variable correlation is performed by variable names in Java. Affects the produced SQL only and is auto-generated if not specified.
+Is not required in FluentJPA since Java has variables. Affects the produced SQL only and is auto-generated if not specified.
 > **Note**, that if you specify a table alias, it's you responsibility to ensure there is no clashes.
 
-### byRef
+### byRef()
 
 Reference the CTE which will be declared later. Useful in cases where multiple CTEs are defined and one refers another. Since at the point of referral the referred CTE is not declared with WITH,this method should be used to avoid duplicate declaration. For example:
 
@@ -105,7 +105,7 @@ FluentQuery query = FluentJPA.SQL(() -> {
 });
 ```
 
-### viewOf
+### viewOf()
 
 Generates a column names list. Used mostly in `INSERT`:
 
