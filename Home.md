@@ -9,7 +9,6 @@ This is an "entry-point" method to the FluentJPA. It accepts a Java lambda and t
 * Lambda parameters must be entity types. This way we **declare** the *table references* to be used in this query. Like in SQL, if there is a self join, there will be 2 parameters of the same entity type. For example:
 
   ```java
-  // choose parameters names that make clear their purpose in the query
   FluentQuery query = FluentJPA.SQL((Staff emp,
                                      Staff manager,
                                      Store store) -> {
@@ -23,13 +22,14 @@ This is an "entry-point" method to the FluentJPA. It accepts a Java lambda and t
   });
   ```
 
-  > * Declaring entities as parameters makes clear the scope of the query
-  > * In Java entity represents SQL Table or more generally a *result set*
+  > * In Java entity represents SQL Table or more generally a *column set*
+  > * Having entities as parameters makes clear which tables this query works on
+  > * Of course you never need to call this lambda - you only pass it to FluentJPA
   <!-- When FluentJPA encounters a parameter it reads its JPA mappings and if not found throws an exception -->
 
-* In every place where SQL expects a table reference (e.g. `FROM`), an entity should be passed. FluentJPA will read the required Table information via JPA annotations.
+* In every place, where SQL expects a table reference (e.g. `FROM`), an entity should be passed. FluentJPA will read the required Table information via JPA annotations.
 
-* FluentJPA translates Lambda's body SQL clauses (written in Java syntax) in the same order as they appear. So the content of the sample above is translated to exactly 3 lines:
+* FluentJPA translates Lambda's body SQL clauses (written in Java syntax) in the same order as they appear. Thus the content of the sample above is translated to exactly 3 lines:
 
   ```sql
   SELECT t2.store_name, t0.first_name, t1.first_name
@@ -37,7 +37,7 @@ This is an "entry-point" method to the FluentJPA. It accepts a Java lambda and t
   ORDER BY t0.store_id, t0.manager_id
   ```
 
-* Finally, call `FluentQuery.createQuery()` to get a standard JPA Query instance (see [JPA Integration](JPAIntegration) for details):
+* Finally, call `FluentQuery.createQuery()` to get a standard JPA Query instance (see [[JPA Integration]] for details):
 
   ```java
   TypedQuery<X> typedQuery = query.createQuery(entityManager, <X>.class);
@@ -52,13 +52,13 @@ This is an "entry-point" method to the FluentJPA. It accepts a Java lambda and t
 
 ## SQL Support
 
-FluentSQL declares most of the standard SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) including extensions provided by the 4 most popular databases, see [static imports](Setup). Explore examples of **Basic/Advanced SQL DML Statements** from the sidebar
+FluentSQL declares most of the standard SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) including extensions provided by the 4 most popular databases, see [[static imports|Setup]]. Explore examples of **Basic/Advanced SQL DML Statements** from the sidebar
 
 * All functions mapped to SQL counterparts follow SQL naming convention - capitals with underscores as delimiters.
-* All the helper functions follow standard Java naming convention. They are either [Library](Library) methods or [Directives](Directives).
+* All the helper functions follow standard Java naming convention. They are either [[Library]] methods or [[Directives]].
 
 ## Java Support
 
-Most of the Java language is supported, see [Java Language Support](JavaSupport)
+Most of the Java language is supported, see [[Java Language Support]
 
 > FluentJPA lets you create SQL with the same coding quality standards as rest of your code
