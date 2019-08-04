@@ -9,14 +9,15 @@ This is an "entry-point" method to the FluentJPA. It accepts a Java lambda and t
 * Lambda parameters must be entity types. This way we **declare** the *table references* to be used in this query. Like in SQL, if there is a self join, there will be 2 parameters of the same entity type. For example:
 
   ```java
-  // assign the lambda parameters names that make clear their purpose in the context of this query.
+  // choose parameters names that make clear their purpose in the query
   FluentQuery query = FluentJPA.SQL((Staff emp,
-                                      Staff manager,
-                                      Store store) -> {
+                                     Staff manager,
+                                     Store store) -> {
       // returns store name, employee first name and its manager first name
       // ordered by store and manager
       SELECT(store.getName(), emp.getFirstName(), manager.getFirstName());
-      FROM(emp).JOIN(manager).ON(emp.getManager() == manager).JOIN(store).ON(emp.getStore() == store);
+      FROM(emp).JOIN(manager).ON(emp.getManager() == manager)
+               .JOIN(store).ON(emp.getStore() == store);
       ORDER(BY(emp.getStore()), BY(emp.getManager()));
 
   });
