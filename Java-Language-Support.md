@@ -1,4 +1,5 @@
-Most of the functionality is supported. Easier to list what is not:
+JRE version support: ![Java Version](https://img.shields.io/badge/java-%3E%3D%208-success)  
+Most of syntax is supported. Easier to list what is not:
 
 * Conditional logic (`if` or `?:`) - use `CASE\WHEN` or `IIF` instead.
 * Loops (`for` or `while`). We understand it's a limitation in some cases. Working on a solution.
@@ -9,7 +10,7 @@ Most of the functionality is supported. Easier to list what is not:
 Functions that can be called are either:
 
 * "mapped" (provided by the DB vendor or custom stored procedures) - those are marked with `@Function` annotation
-* [[Directives] - FluentJPA special functions
+* [[Directives]] - FluentJPA special functions
 * [[Library]] - actually those are builtin [Custom Functions](#custom-functions-and-variables)
 * [Builtin Mappings](#builtin-mappings) and [Custom Mappings](#custom-mappings)
 
