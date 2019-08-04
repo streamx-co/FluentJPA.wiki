@@ -9,8 +9,8 @@ Most of the functionality is supported. Easier to list what is not:
 Functions that can be called are either:
 
 * "mapped" (provided by the DB vendor or custom stored procedures) - those are marked with `@Function` annotation
-* [Directives](Directives) - FluentJPA special functions
-* [Library](Library) - actually those are builtin [Custom Functions](#custom-functions-and-variables)
+* [[Directives] - FluentJPA special functions
+* [[Library]] - actually those are builtin [Custom Functions](#custom-functions-and-variables)
 * [Builtin Mappings](#builtin-mappings) and [Custom Mappings](#custom-mappings)
 
 ## Custom Functions and Variables
@@ -92,9 +92,11 @@ You can register a custom mapping between any Java method and a custom or mapped
 // substitute String::concat with mapped ScalarFunctions::CONCAT
 FluentJPA.SQLConfig().registerMethodSubstitution(String::concat, ScalarFunctions::CONCAT);
 
-// substitute Collection::contains with a custom function (lambda) that invokes a mapped operator IN.
+// substitute Collection::contains with a custom function (lambda)
+// that invokes a mapped operator IN.
 // This mapping "powers" the examples above
 FluentJPA.SQLConfig().registerMethodSubstitution(
-          (Function2<Collection<Comparable>, Comparable, Boolean>) Collection::contains,
-                                                                   (collection, item) -> IN(item, collection));
+          (Function2<Collection<Comparable>, Comparable, Boolean>)
+                                             Collection::contains,
+                                             (collection, item) -> IN(item, collection));
 ```

@@ -19,7 +19,7 @@
 
 **Basic SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) Statements**
 
-* [General](GeneralSQL)
+* [[Fundamentals]]
 * [[SELECT]]
 * [[INSERT]]
 * [[UPDATE]]
@@ -28,13 +28,13 @@
 
 **Advanced SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) Statements**
 
-* [Common Table Expressions (WITH Clause)|Common Table Expressions]]
+* [[Common Table Expressions (WITH Clause)|Common Table Expressions]]
 * [[Window Functions (OVER Clause)|Window Functions]]
 * [[Aggregate Expressions]]
 
 **Extensibility**
 
-* [General|Extensibility]]
+* [[General|Extensibility]]
 * [[Vendor Specific SQL]]
 
 **Licensing**
