@@ -1,11 +1,21 @@
 FluentJPA exposes several special methods to close semantic gaps between Java and SQL. They are intened to be used in the context of SQL Lambda.
 
-* **aggregateBy**: entry point for [[Aggregate Expressions]]
-* **alias**: creates a column or table alias. See [detailed description](#alias)
+* **aggregateBy**: entry point for [[Aggregate Expressions]].
+* **alias**: creates a column or table alias. See [detailed description](#alias).
+* **byRef**: reference the CTE which will be declared later. See [detailed description](#byRef).
+* **noAlias**: by default FluentJPA always generates an alias for a table reference. In some very rare cases vendor conditions (e.g. Oracle's multi table `INSERT`) this is forbidden. This directive instructs processor to prevent this aliasing.
+* **recurseOn**: specifies a table to recurse in recursive [[Common Table Expressions]].
+* **semicolon**: generates an SQL block terminator - `;`.
+* **subQuery**: creates a [[sub query|Sub Queries]].
+* **viewOf**: generates a column names list. Used mostly in `INSERT`. See [detailed description](#viewOf).
+* **windowOf**: entry point for [[Window Functions]].
+* **windowFrame**: lets specify a window frame in [[Window Functions]].
 
-## Alias
+## Selected Detailed Descriptions
 
-### Column Aliases
+### alias
+
+#### Column Aliases
 
 Column aliases are required for mapping the query results to the entities. (FluentJPA reads JPA annotations of the entity fields and matches them with the returned columns aliases). Aliasing is not always required. See examples:
 
@@ -26,7 +36,7 @@ FluentQuery query = FluentJPA.SQL((Product p) -> {
 }
 ```
 
-#### How to use?
+##### How to use?
 
 ```java
 // Tuple we want to return
@@ -53,7 +63,58 @@ WHERE(productCount > 45);
 GROUP(BY(catId), BY(catName));
 ```
 
-### Table Alias
+#### Table Alias
 
 Is not required in FluentJPA since variable correlation is performed by variable names in Java. Affects the produced SQL only and is auto-generated if not specified.
 > **Note**, that if you specify a table alias, it's you responsibility to ensure there is no clashes.
+
+### byRef
+
+Reference the CTE which will be declared later. Useful in cases where multiple CTEs are defined and one refers another. Since at the point of referral the referred CTE is not declared with WITH,this method should be used to avoid duplicate declaration. For example:
+
+```java
+FluentQuery query = FluentJPA.SQL(() -> {
+
+    DeptCost deptCost = subQuery((Employee e,
+                                    Department d) -> {
+        Integer deptTotal = alias(SUM(e.getSalary()), DeptCost::getDeptTotal);
+        String deptName = alias(d.getDepartmentName(), DeptCost::getDepartmentName);
+
+        SELECT(deptName, deptTotal);
+        FROM(e, d);
+        WHERE(e.getDepartmentId() == d.getDepartmentId());
+        GROUP(BY(deptName));
+    });
+
+    AvgCost avgCost = subQuery(() -> {
+
+        Integer avg = alias(SUM(deptCost.getDeptTotal()) / COUNT(), AvgCost::getAvg);
+
+        SELECT(avg);
+        // at this point FluentJPA is unaware that deptCost will be declared
+        // using WITH, and without byRef() will generate a sub select
+        FROM(byRef(deptCost));
+    });
+
+    WITH(deptCost, avgCost);
+
+    selectAll(deptCost);
+    WHERE(deptCost.getDeptTotal() > pick(avgCost, avgCost.getAvg()));
+    ORDER(BY(deptCost.getDepartmentName()));
+
+});
+```
+
+### viewOf
+
+Generates a column names list. Used mostly in `INSERT`:
+
+```java
+INSERT().INTO(viewOf(zi, ZeroInventory::getDeletedProductID, ZeroInventory::getRemovedOnDate));
+```
+
+produces:
+
+```SQL
+INSERT INTO Production.ZeroInventory (DeletedProductID, RemovedOnDate)
+```
