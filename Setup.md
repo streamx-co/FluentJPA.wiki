@@ -1,6 +1,7 @@
-## Add the following dependencies to your project:
+## Add the following 2 dependencies to your project:
 
-  [![Maven Central](https://img.shields.io/maven-central/v/com.trigersoft/jaque.svg?label=fluent-jpa)](https://search.maven.org/search?q=g:%22com.trigersoft%22%20AND%20a:%22jaque%22)
+  [![Maven Central](https://img.shields.io/maven-central/v/co.streamx.fluent/fluent-jpa?label=fluent-jpa)](https://search.maven.org/search?q=g:%22co.streamx.fluent%22%20AND%20a:%22fluent-jpa%22) [![Maven Central](https://img.shields.io/maven-central/v/co.streamx.fluent/sql-grammar?label=sql-grammar)](https://search.maven.org/search?q=g:%22co.streamx.fluent%22%20AND%20a:%22sql-grammar%22)  
+  (click the badge for details)
 
 ## Static Imports
 
@@ -34,9 +35,9 @@ In addition, depending on your database vendor, one of those should be added as 
 Follow the link above and proceed with provided install instructions.
 Though not strictly required, greatly helps by removing the [boilerplate code](https://en.wikipedia.org/wiki/Boilerplate_code) needed for entity declarations. Throughout this book all the entities will be declared with the help of lombok.
 
-## [Data Types](DataTypes)
+## [[Data Types]]
 
-Mapping between Java and SQL type system is not trivial. Please [read](DataTypes) the FluentJPA [solution](DataTypes) to the problem.
+Mapping between Java and SQL type system is not trivial. Please [[read|Data-Types]] the FluentJPA [[solution|Data-Types]] to the problem.
 
 ## Method Coloring
 
