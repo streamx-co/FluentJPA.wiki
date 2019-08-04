@@ -2,12 +2,12 @@ FluentJPA exposes several special methods to close semantic gaps between Java an
 
 * **aggregateBy**: entry point for [[Aggregate Expressions]].
 * **alias**: creates a column or table alias. See [detailed description](#alias).
-* **byRef**: reference the CTE which will be declared later. See [detailed description](#byRef).
+* **byRef**: reference the CTE which will be declared later. See [detailed description](#byref).
 * **noAlias**: by default FluentJPA always generates an alias for a table reference. In some very rare cases vendor conditions (e.g. Oracle's multi table `INSERT`) this is forbidden. This directive instructs processor to prevent this aliasing.
 * **recurseOn**: specifies a table to recurse in recursive [[Common Table Expressions]].
 * **semicolon**: generates an SQL block terminator - `;`.
 * **subQuery**: creates a [[sub query|Sub Queries]].
-* **viewOf**: generates a column names list. Used mostly in `INSERT`. See [detailed description](#viewOf).
+* **viewOf**: generates a column names list. Used mostly in `INSERT`. See [detailed description](#viewof).
 * **windowOf**: entry point for [[Window Functions]].
 * **windowFrame**: lets specify a window frame in [[Window Functions]].
 
@@ -28,7 +28,7 @@ FluentQuery query = FluentJPA.SQL((Product p) -> {
     SELECT(p);
     ...
 
-    // the columns will be aliased as the corresponding fields.
+    // the fields id, name will be aliased as the corresponding columns.
     // in case of COUNT, it's vendor specific.
     // Need to alias!
     SELECT(p.getId(), p.getName(), COUNT(...));
@@ -110,7 +110,8 @@ FluentQuery query = FluentJPA.SQL(() -> {
 Generates a column names list. Used mostly in `INSERT`:
 
 ```java
-INSERT().INTO(viewOf(zi, ZeroInventory::getDeletedProductID, ZeroInventory::getRemovedOnDate));
+INSERT().INTO(viewOf(zi, ZeroInventory::getDeletedProductID,
+                         ZeroInventory::getRemovedOnDate));
 ```
 
 produces:
