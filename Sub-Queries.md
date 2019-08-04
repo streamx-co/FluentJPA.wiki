@@ -28,7 +28,8 @@ FluentQuery query = FluentJPA.SQL((Product p) -> {
     WHERE(EXISTS(subQuery((ProductModel model) -> {
         SELECT(model);
         FROM(model);
-        WHERE(p.getModel() == model && model.getName().matches("Long-Sleeve Logo Jersey%"));
+        WHERE(p.getModel() == model
+                           && model.getName().matches("Long-Sleeve Logo Jersey%"));
     })));
 
 });
@@ -41,7 +42,8 @@ SELECT DISTINCT t0.name
 FROM Production.Product t0
 WHERE EXISTS (SELECT t1.*
 FROM Production.Model t1
-WHERE ((t0.ProductModelID = t1.ProductModelID) AND (t1.name LIKE 'Long-Sleeve Logo Jersey%' )) )
+WHERE ((t0.ProductModelID = t1.ProductModelID) 
+                       AND (t1.name LIKE 'Long-Sleeve Logo Jersey%' )) )
 ```
 
 Of course, if you need another `Product`, just declare it as a parameter of your sub query, like we did with `ProductModel model`.
