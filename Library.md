@@ -2,7 +2,7 @@ SQL is quite old, yet it lacks quite many useful feature existing in other langu
 
 FluentJPA [[supports|Java Language Support]] functions and therefore offers an out-of-the box solution. You can now write your own library of queries in Java and forget about SQL limitations.
 
-In addition FluentSQL offers quite useful [Library](https://github.com/streamx-co/FluentSQLGrammar/blob/master/src/main/java/co/streamx/fluent/SQL/Library.java) methods of its own. All of them are up to 4 lines, yet some of them significantly improve code readability:
+FluentSQL offers quite useful [Library](https://github.com/streamx-co/FluentSQLGrammar/blob/master/src/main/java/co/streamx/fluent/SQL/Library.java) of functions of its own. All of them are up to 4 lines, yet some of them significantly improve code readability:
 
 ### collect()
 
@@ -10,7 +10,7 @@ Returns a single column table projection as a Java Collection. Is very powerful 
 
 ### collectRows()
 
-Same concept as [collect](#collect) extended to multiple columns. Not supported by some vendors (e.g. SQL Server). See [ROW sub queries](https://dev.mysql.com/doc/refman/8.0/en/row-subqueries.html).
+Same concept as [collect](#collect), extended to multiple columns. Not supported by some vendors (e.g. SQL Server). See [ROW sub queries](https://dev.mysql.com/doc/refman/8.0/en/row-subqueries.html).
 
 ### COUNT()
 
@@ -43,7 +43,7 @@ Returns a single column/single row table projection as a scalar. Same benefits a
 
 ### pickRows()
 
-Same concept as [collect](#pick) extended to multiple columns.
+Same concept as [collect](#pick), extended to multiple columns.
 
 ### selectAll(), selectMany()
 
@@ -63,3 +63,15 @@ static void selectMany(Object tableRef,
 ```
 
 > **Note**, those functions are not sub queries and behave much like macros.
+
+## Operators
+
+Unfortunately Java operators are neither generic nor extensible. For example, comparison and mathematic operators are defined on primitives and numbers. In SQL it's not always the case. FluentJPA provides a library of [operators](https://github.com/streamx-co/FluentSQLGrammar/blob/master/src/main/java/co/streamx/fluent/SQL/Operators.java) as functions. When they are translated to SQL a correct symbol and expression is generated.
+
+Examples of usage:
+
+```java
+add(bigInt1, bigInt2);
+divide(bigInt1, bigInt2);
+lessEqual(bigInt1, bigInt2);
+```
