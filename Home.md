@@ -1,6 +1,6 @@
 ## Purpose
 
-FluentJPA provides fluent API for writing type-safe Object Oriented SQL queries with JPA. See examples on the right.
+FluentJPA provides fluent API for writing type-safe Object Oriented SQL queries with JPA. See examples from the sidebar.
 
 ## `FluentJPA.SQL()`
 
@@ -27,9 +27,9 @@ This is an "entry-point" method to the FluentJPA. It accepts a Java lambda and t
   > * Of course you never need to call this lambda - you only pass it to FluentJPA
   <!-- When FluentJPA encounters a parameter it reads its JPA mappings and if not found throws an exception -->
 
-* In every place, where SQL expects a table reference (e.g. `FROM`), an entity should be passed. FluentJPA will read the required Table information via JPA annotations.
+* Every time, where SQL expects a table reference (e.g. `FROM`), an entity should be passed. FluentJPA will read the required Table information via JPA annotations.
 
-* FluentJPA translates Lambda's body SQL clauses (written in Java syntax) in the same order as they appear. Thus the content of the sample above is translated to exactly 3 lines:
+* FluentJPA translates Lambda's body SQL clauses (written in Java) in the same order as they appear. Thus the content of the sample above is translated to exactly 3 lines:
 
   ```sql
   SELECT t2.store_name, t0.first_name, t1.first_name
@@ -59,6 +59,6 @@ FluentSQL declares most of the standard SQL [DML](https://en.wikipedia.org/wiki/
 
 ## Java Support
 
-Most of the Java language is supported, see [[Java Language Support]
+Most of the Java language is supported, see [[Java Language Support]]
 
 > FluentJPA lets you create SQL with the same coding quality standards as rest of your code

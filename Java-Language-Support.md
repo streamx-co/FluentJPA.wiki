@@ -1,4 +1,5 @@
-JRE version support: ![Java Version](https://img.shields.io/badge/java-%3E%3D%208-success)  
+#### JRE version support: ![Java Version](https://img.shields.io/badge/java-%3E%3D%208-success)  
+
 Most of syntax is supported. Easier to list what is not:
 
 * Conditional logic (`if` or `?:`) - use `CASE\WHEN` or `IIF` instead.
