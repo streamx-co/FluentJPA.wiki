@@ -3,7 +3,7 @@ FluentJPA exposes several special methods to close semantic gaps between Java an
 * **aggregateBy**: entry point for [[Aggregate Expressions]].
 * **alias**: creates a column or table alias. See [detailed description](#alias).
 * **byRef**: reference the CTE which will be declared later. See [detailed description](#byref).
-* **noAlias**: by default FluentJPA always generates an alias for a table reference. In some very rare cases vendor conditions (e.g. Oracle's multi table `INSERT`) this is forbidden. This directive instructs processor to prevent this aliasing.
+* **noAlias**: by default FluentJPA always generates an alias for a table reference. In some very rare vendor cases this is forbidden (e.g. Oracle's multi table `INSERT`). This directive instructs processor to prevent automatic table aliasing: `noAlias(myTable);`
 * **recurseOn**: specifies a table to recurse in recursive [[Common Table Expressions]].
 * **semicolon**: generates an SQL block terminator - `;`.
 * **subQuery**: creates a [[sub query|Sub Queries]].
