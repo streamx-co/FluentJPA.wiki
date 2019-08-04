@@ -1,7 +1,7 @@
 FluentJPA exposes several special methods to close semantic gaps between Java and SQL. They are intened to be used in the context of SQL Lambda.
 
 * **aggregateBy**: entry point for [[Aggregate Expressions]]
-* **alias**: creates a column or table alias. See [[detailed description|#alias]]
+* **alias**: creates a column or table alias. See [detailed description](#alias)
 
 ## Alias
 
