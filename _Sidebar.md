@@ -7,8 +7,8 @@
 * [[Sub Queries]] <!-- * [First Query](FirstQuery) -->
 * [[JPA Integration]]
 * [[Java Language Support]]
-* [[Directives]] <!-- including operators -->
-* [[Library]]
+* [[Directives]]
+* [[Library]] <!-- including operators -->
 * [[Returning Results]]
 * [[JPA Repository]]
 

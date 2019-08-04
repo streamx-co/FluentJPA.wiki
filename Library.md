@@ -1,0 +1,65 @@
+SQL is quite old, yet it lacks quite many useful feature existing in other languages. One of them is a [preprocessor](https://en.wikipedia.org/wiki/Preprocessor) or something similar. No worries, I'm familiar with the criticism and mostly agree with it. Yet, it must be admitted, that the functionality lacks. And considering how repetitive SQL is, the problem does exist and is serious.
+
+FluentJPA [[supports|Java Language Support]] functions and therefore offers an out-of-the box solution. You can now write your own library of queries in Java and forget about SQL limitations.
+
+In addition FluentSQL offers quite useful [Library](https://github.com/streamx-co/FluentSQLGrammar/blob/master/src/main/java/co/streamx/fluent/SQL/Library.java) methods of its own. All of them are up to 4 lines, yet some of them significantly improve code readability:
+
+### collect()
+
+Returns a single column table projection as a Java Collection. Is very powerful in combination with IN operator. Takes 5 minutes to learn, but definitely worth it. See step-by-step [guide](Sub-Query#sub-query-with-in-operator).
+
+### collectRows()
+
+Same concept as [collect](#collect) extended to multiple columns. Not supported by some vendors (e.g. SQL Server). See [ROW sub queries](https://dev.mysql.com/doc/refman/8.0/en/row-subqueries.html).
+
+### COUNT()
+
+A shortcut to `COUNT(*)`.
+
+### ISNULL()
+
+Use if your vendor does not support it natively. Implemented as:
+
+```java
+static <T extends Comparable<? super T>> T ISNULL(T expression1,
+                                                  T expression2) {
+    return COALESCE(expression1, expression2);
+}
+```
+
+### LIMIT()
+
+Translates to:
+
+```java
+static void LIMIT(long rowCount) {
+    FETCH(rowCount).ROWS();
+}
+```
+
+### pick()
+
+Returns a single column/single row table projection as a scalar. Same benefits as [collect](#collect). See step-by-step [guide](Sub-Query#same-with-pick).
+
+### pickRows()
+
+Same concept as [collect](#pick) extended to multiple columns.
+
+### selectAll(), selectMany()
+
+Similar functions, better see the implementation:
+
+```java
+static void selectAll(Object tableRef) {
+    SELECT(tableRef);
+    FROM(tableRef);
+}
+
+static void selectMany(Object tableRef,
+                       Object... fields) {
+    SELECT(fields);
+    FROM(tableRef);
+}
+```
+
+> **Note**, those functions are not sub queries and behave much like macros.
