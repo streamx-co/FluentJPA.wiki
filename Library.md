@@ -39,19 +39,19 @@ static void LIMIT(long rowCount) {
 
 ### pick()
 
-Returns a single column/single row table projection as a scalar. Same benefits as [collect](#collect). See step-by-step [guide](Sub-Query#same-with-pick).
+Returns a single column/single row table projection as a scalar. Same benefits as [collect](#collect). See step-by-step [guide](Sub-Query#average-rental-rate).
 
 ### pickRows()
 
-Same concept as [collect](#pick), extended to multiple columns.
+Same concept as [pick](#pick), extended to multiple columns.
 
 ### selectAll(), selectMany()
 
-Similar functions, better see the implementation:
+Similar and simple functions, self explaining implementation:
 
 ```java
 static void selectAll(Object tableRef) {
-    SELECT(tableRef);
+    SELECT(tableRef); // produces tableRef.*
     FROM(tableRef);
 }
 
@@ -62,7 +62,7 @@ static void selectMany(Object tableRef,
 }
 ```
 
-> **Note**, those functions are not sub queries and behave much like macros.
+> **Note**, those functions are *not* sub queries and behave much like macros.
 
 ## Operators
 
