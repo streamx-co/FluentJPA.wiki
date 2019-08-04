@@ -15,41 +15,41 @@
     }
     ```
 
-> **Implementation tip**: when working with [[Sub Queries]], we need a tuple per sub query. In other words many of them. In order to not pollute packages, they can be grouped inside an interface, like this:
+    > **Implementation tip**: when working with [[Sub Queries]], we need a tuple per sub query. In other words many of them. In order to not pollute packages, they can be grouped inside an interface, like this:
 
-```java
-public interface ModeComTutorialTypes {
+    ```java
+    public interface ModeComTutorialTypes {
 
-    @Tuple
-    @Data
-    class CrunchbaseCompany {
-        private String permalink;
-        private String foundedAtClean;
+        @Tuple
+        @Data
+        class CrunchbaseCompany {
+            private String permalink;
+            private String foundedAtClean;
+        }
+
+        @Tuple
+        @Data
+        class CrunchbaseAcquisition {
+            private String companyPermalink;
+            private Timestamp acquiredAtCleaned;
+        }
+
+        ...
     }
+    ```
 
-    @Tuple
-    @Data
-    class CrunchbaseAcquisition {
-        private String companyPermalink;
-        private Timestamp acquiredAtCleaned;
+    Then we implement this interface and enjoy simple name resolution, i.e.:
+
+    ```java
+    public class ModeComTutorial implements ModeComTutorialTypes {
+        public List<CrunchbaseCompany> method() {
+            // ^^^^^^^^^^^^^^^^^^^^^^^----- returns a List of tuples
+            FluentQuery query = FluentJPA.SQL(() -> {
+
+                CrunchbaseCompany company = subQuery(...);
+                CrunchbaseAcquisition acquisition = subQuery(...);
+                ...
+            });
+        }
     }
-
-    ...
-}
-```
-
-Then we implement this interface and enjoy simple name resolution, i.e.:
-
-```java
-public class ModeComTutorial implements ModeComTutorialTypes {
-    public List<CrunchbaseCompany> method() {
-        // ^^^^^^^^^^^^^^^^^^^^^^^----- returns a List of tuples
-        FluentQuery query = FluentJPA.SQL(() -> {
-
-            CrunchbaseCompany company = subQuery(...);
-            CrunchbaseAcquisition acquisition = subQuery(...);
-            ...
-        });
-    }
-}
-```
+    ```

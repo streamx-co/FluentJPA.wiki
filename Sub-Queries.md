@@ -71,6 +71,8 @@ ProductModel productModel = subQuery((ProductModel model) -> {
 });
 ```
 
+See also [[Returning Results]].
+
 ## Code Structuring
 
 Using Lambda expressions whenever possible in Java [is probably not a best advice](https://softwareengineering.stackexchange.com/questions/341066/is-using-lambda-expressions-whenever-possible-in-java-good-practice). Sub query is a Lambda, so the same considerations apply. Just take the lambda with its `subQuery()`, i.e. do this (refactored previous example):

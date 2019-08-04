@@ -2,7 +2,7 @@ SQL is quite old, yet it lacks quite many useful feature existing in other langu
 
 FluentJPA [[supports|Java Language Support]] functions and therefore offers an out-of-the box solution. You can now write your own library of queries in Java and forget about SQL limitations.
 
-FluentSQL offers quite useful [Library](https://github.com/streamx-co/FluentSQLGrammar/blob/master/src/main/java/co/streamx/fluent/SQL/Library.java) of functions of its own. All of them are up to 4 lines, yet some of them significantly improve code readability:
+FluentSQL offers a quite useful [Library](https://github.com/streamx-co/FluentSQLGrammar/blob/master/src/main/java/co/streamx/fluent/SQL/Library.java) of functions of its own. All of them are up to 4 lines, yet them save boilerplate code and improve readability:
 
 ### collect()
 
