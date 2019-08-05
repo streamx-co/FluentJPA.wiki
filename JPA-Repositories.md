@@ -19,7 +19,7 @@ public interface PersonRepository extends CrudRepository<Person, Long>,
 }
 ```
 
-This is implemented using their [custom implementations feature](https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repositories.custom-implementations) this way:
+This is implemented using JPA Repositories [custom implementations feature](https://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repositories.custom-implementations) this way:
 
 ```java
 public class EntityManagerSupplierImpl implements EntityManagerSupplier {
