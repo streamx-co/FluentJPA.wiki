@@ -13,7 +13,7 @@ FluentSQL declares most of the standard SQL [DML](https://en.wikipedia.org/wiki/
 
 Most of the Java language is supported, see [[Java Language Support]].
 
-## `FluentJPA.SQL()`
+## FluentJPA.SQL()
 
 This is an "entry-point" method to the FluentJPA. It accepts a Java lambda and translates it to SQL query. There are few conventions:
 
@@ -61,4 +61,4 @@ This is an "entry-point" method to the FluentJPA. It accepts a Java lambda and t
 * Translation: FluentJPA reads the Java Byte Code from the .class files in runtime and translates it to SQL.
 * SQL mapping: FluentJPA looks for special annotations on the methods. If found, it generates SQL-style "method call" for them. See [[Extensibility]] for more details.
 
-> FluentJPA lets you create SQL with the same coding quality standards as rest of your code
+> FluentJPA lets you create SQL with the same coding quality standards as rest of your code!
