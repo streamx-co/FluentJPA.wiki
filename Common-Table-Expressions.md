@@ -1,8 +1,10 @@
 CTE (Common Table Expression) is one of the less known SQL constructs, especially among Java developers. And this is very unfortunate, since they let effectively query hierarchical data. Without them such queries are more expensive by an order of a magnitude.
 
-Citing [essentialSQL](https://www.essentialsql.com/recursive-ctes-explained/): *In this article we explore recursive CTEs (Common Table Expressions). Recursive CTEs are special in the sense they are allowed to reference themselves! Because of this special ability, you can use recursive CTEs to **solve problems other queries cannot**. Recursive CTEs are really good at working with hierarchical data such as org charts for bill of materials*.
+From [Essential SQL](https://www.essentialsql.com/recursive-ctes-explained/) site:
 
-As started in [[Fundamentals]], we continue writing tutorial samples with FluentJPA. We start examining non-recursive CTEs first (that make the code much simpler to read, but eventually can be implemented using sub queries). And then will examine recursive CTEs.
+> Recursive CTEs are special in the sense they are allowed to reference themselves! Because of this special ability, you can use recursive CTEs to **solve problems other queries cannot**. Recursive CTEs are really good at working with hierarchical data such as org charts for bill of materials.
+
+Started in [[Fundamentals]], we continue writing tutorial samples with FluentJPA. We start examining non-recursive CTEs first (that make the code much simpler to read, but eventually can be implemented using sub queries). And then continue to recursive CTEs.
 
 ## [SQL Server CTE](http://www.sqlservertutorial.net/sql-server-basics/sql-server-cte/)
 
@@ -259,7 +261,7 @@ FluentQuery query = FluentJPA.SQL(() -> {
         SELECT(staffSubordinate.getId(),
                staffSubordinate.getFirstName(),
                staffSubordinate.getManager());
-        
+
         // recurse on org
         FROM(staffSubordinate).JOIN(recurseOn(it))
                               .ON(it.getStaff() == staffSubordinate.getManager());
