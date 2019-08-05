@@ -22,9 +22,11 @@ FluentQuery query = FluentJPA.SQL(() -> {
     CTESalesAmounts salesAmounts = subQuery((Order o,
                                              OrderItem oi,
                                              Staff s) -> {
-        String staff = alias(s.getFirstName() + " " + s.getLastName(), CTESalesAmounts::getStaff);
-        Float sales = alias(SUM(oi.getQuantity() * oi.getListPrice() * (1 - oi.getDiscount())),
-                CTESalesAmounts::getSales);
+        String staff = alias(s.getFirstName() + " " + s.getLastName(),
+                             CTESalesAmounts::getStaff);
+        Float sales = alias(
+                       SUM(oi.getQuantity() * oi.getListPrice() * (1 - oi.getDiscount())),
+                       CTESalesAmounts::getSales);
         Integer year = alias(YEAR(o.getOrderDate()), CTESalesAmounts::getYear);
 
         SELECT(staff, sales, year);
