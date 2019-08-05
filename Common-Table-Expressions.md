@@ -138,6 +138,8 @@ FluentQuery query = FluentJPA.SQL(() -> {
 
 ### Subquery Factoring: Example
 
+References first CTE from the second using [`byRef()` directive](Directives#byref).
+
 ```java
 @Tuple
 @Getter
@@ -183,8 +185,6 @@ FluentQuery query = FluentJPA.SQL(() -> {
 
 });
 ```
-
-> See [[Directives#byref]].
 
 ## [PostgreSQL WITH Queries](https://www.postgresql.org/docs/11/queries-with.html) - Recursive
 
@@ -254,9 +254,13 @@ FluentQuery query = FluentJPA.SQL(() -> {
         UNION_ALL();
 
         // recursive
-        SELECT(staffSubordinate.getId(), staffSubordinate.getFirstName(), staffSubordinate.getManager());
+        SELECT(staffSubordinate.getId(),
+               staffSubordinate.getFirstName(),
+               staffSubordinate.getManager());
+        
         // recurse on org
-        FROM(staffSubordinate).JOIN(recurseOn(it)).ON(it.getStaff() == staffSubordinate.getManager());
+        FROM(staffSubordinate).JOIN(recurseOn(it))
+                              .ON(it.getStaff() == staffSubordinate.getManager());
     });
 
     // in SQL Server RECURSIVE modifier is not needed, in PostgreSQL it would be required
