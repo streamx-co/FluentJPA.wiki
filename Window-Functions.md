@@ -22,10 +22,10 @@ FluentQuery query = FluentJPA.SQL((Observation o) -> {
 
     WindowDef w3 = windowFrame().GROUPS(FrameBounds.CURRENT_ROW);
 
-    Integer first = windowOf(FIRST_VALUE(o.getVal())).OVER(w).AS(Stats::getFirst);
-    Integer last = windowOf(LAST_VALUE(o.getVal())).OVER(w1).AS(Stats::getLast);
-    Integer nth = windowOf(NTH_VALUE(o.getVal(), 2)).OVER(w2).AS(Stats::getNth);
-    Integer nth1 = windowOf(NTH_VALUE(o.getVal(), 4)).OVER(w3).AS(Stats::getNth4);
+    Integer first = aggregateBy(FIRST_VALUE(o.getVal())).OVER(w).AS(Stats::getFirst);
+    Integer last = aggregateBy(LAST_VALUE(o.getVal())).OVER(w1).AS(Stats::getLast);
+    Integer nth = aggregateBy(NTH_VALUE(o.getVal(), 2)).OVER(w2).AS(Stats::getNth);
+    Integer nth1 = aggregateBy(NTH_VALUE(o.getVal(), 4)).OVER(w3).AS(Stats::getNth4);
 
     SELECT(o.getTime(), o.getSubject(), o.getVal(), first, last, nth, nth1);
     FROM(o);
@@ -34,9 +34,10 @@ FluentQuery query = FluentJPA.SQL((Observation o) -> {
 
 This example summarizes all the syntactical scenarios:
 
-* Start with `windowOf()` and pass it an expression.
+* Start with `aggregateBy()` and pass it an expression.
+* Optionally `FILTER()/WITHIN_GROUP()` (supported by PostgreSQL).
 * Then call `OVER()` and pass it a window definition, which is created either:
-  * with `PARTITION()` function.
-  * with `ORDER()` function.
-  * with [windowFrame()](Directives) directive.
+  * by `PARTITION()` function.
+  * by `ORDER()` function.
+  * by [windowFrame()](Directives) directive.
 * Finally, call `AS()` to create an alias (required since the default column alias is vendor specific).

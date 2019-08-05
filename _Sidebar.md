@@ -30,7 +30,6 @@
 
 * [[Common Table Expressions (WITH Clause)|Common Table Expressions]]
 * [[Window Functions (OVER Clause)|Window Functions]]
-* [[Aggregate Expressions]]
 
 **Extensibility**
 

@@ -1,6 +1,6 @@
 FluentJPA exposes several special methods to close semantic gaps between Java and SQL. They are intended to be used in the body of SQL Lambda.
 
-* **aggregateBy()**: entry point for [[Aggregate Expressions]].
+* **aggregateBy()**: entry point for [[Window Functions]].
 * **alias()**: creates a column or table alias. See [detailed description](#alias).
 * **byRef()**: reference the CTE which will be declared later. See [detailed description](#byref).
 * **noAlias()**: by default FluentJPA always generates an alias for a table reference. In some very rare vendor cases this is forbidden (e.g. Oracle's multi table `INSERT`). This directive instructs processor to prevent automatic table aliasing: `noAlias(myTable);`
@@ -8,7 +8,6 @@ FluentJPA exposes several special methods to close semantic gaps between Java an
 * **semicolon()**: generates an SQL block terminator - `;`.
 * **subQuery()**: creates a [[sub query|Sub Queries]].
 * **viewOf()**: generates a column names list. Used mostly in `INSERT`. See [detailed description](#viewof).
-* **windowOf()**: entry point for [[Window Functions]].
 * **windowFrame()**: lets specify a window frame in [[Window Functions]].
 
 ## Selected Detailed Descriptions
