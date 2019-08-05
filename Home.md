@@ -2,9 +2,16 @@
 
 FluentJPA provides fluent API for writing type-safe Object Oriented SQL queries in Java on top of JPA. Follow links from the sidebar to see examples.
 
-## SQL "library"
+## SQL Support
 
-To write SQL in Java, SQL "API" must be declared in Java. We did that using Java [static functions](Setup#static-imports). Function names always follow SQL names (UPPERCASE) and spaces are replaced with `_`. And the result is, that your code looks like SQL, but *is* Java with intellisense and compiler validation!
+FluentSQL declares most of the standard SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) including extensions provided by the 4 most popular databases, see [[static imports|Setup#static-imports]]. Follow links in **Basic/Advanced SQL DML Statements** from the sidebar to see examples.
+
+* All functions mapped to SQL counterparts follow SQL naming convention - capitals with underscores as delimiters. As a result your code looks like SQL, but *is* Java with intellisense and compiler validation!
+* All helper functions follow standard Java naming convention. They are either [[Library]] methods or [[Directives]].
+
+## Java Support
+
+Most of the Java language is supported, see [[Java Language Support]].
 
 ## `FluentJPA.SQL()`
 
@@ -53,16 +60,5 @@ This is an "entry-point" method to the FluentJPA. It accepts a Java lambda and t
 
 * Translation: FluentJPA reads the Java Byte Code from the .class files in runtime and translates it to SQL.
 * SQL mapping: FluentJPA looks for special annotations on the methods. If found, it generates SQL-style "method call" for them. See [[Extensibility]] for more details.
-
-## SQL Support
-
-FluentSQL declares most of the standard SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) including extensions provided by the 4 most popular databases, see [[static imports|Setup]]. Explore examples of **Basic/Advanced SQL DML Statements** from the sidebar
-
-* All functions mapped to SQL counterparts follow SQL naming convention - capitals with underscores as delimiters.
-* All the helper functions follow standard Java naming convention. They are either [[Library]] methods or [[Directives]].
-
-## Java Support
-
-Most of the Java language is supported, see [[Java Language Support]]
 
 > FluentJPA lets you create SQL with the same coding quality standards as rest of your code
