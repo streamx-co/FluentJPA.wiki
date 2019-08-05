@@ -245,7 +245,9 @@ FluentQuery query = FluentJPA.SQL(() -> {
                            Staff staffManager,
                            Staff staffSubordinate) -> {
         // initial
-        SELECT(staffManager.getId(), staffManager.getFirstName(), staffManager.getManager());
+        SELECT(staffManager.getId(),
+               staffManager.getFirstName(),
+               staffManager.getManager());
 
         FROM(staffManager);
 
