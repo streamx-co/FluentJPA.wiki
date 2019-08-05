@@ -4,7 +4,7 @@ From [PostgreSQL documentation](https://www.postgresql.org/docs/current/tutorial
 
 Another great [article](https://mjk.space/advanced-sql-window-functions/) explaining window functions by example.
 
-Let's examine window functions usage with FluentJPA. Let's see an example:
+Let's examine window functions usage with FluentJPA by example:
 
 ```java
 FluentQuery query = FluentJPA.SQL((Observation o) -> {
