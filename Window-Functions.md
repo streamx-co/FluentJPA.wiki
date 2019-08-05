@@ -24,7 +24,8 @@ FluentQuery query = FluentJPA.SQL((Observation o) -> {
 
     Integer first = aggregateBy(FIRST_VALUE(o.getVal())).OVER(w).AS(Stats::getFirst);
     Integer last = aggregateBy(LAST_VALUE(o.getVal())).OVER(w1).AS(Stats::getLast);
-    Integer nth = aggregateBy(NTH_VALUE(o.getVal(), 2)).OVER(w2).AS(Stats::getNth);
+    Integer nth = aggregateBy(NTH_VALUE(o.getVal(), 2)).FILTER(WHERE(o.getVal() == 7))
+                             .OVER(w2).AS(Stats::getNth);
     Integer nth1 = aggregateBy(NTH_VALUE(o.getVal(), 4)).OVER(w3).AS(Stats::getNth4);
 
     SELECT(o.getTime(), o.getSubject(), o.getVal(), first, last, nth, nth1);
@@ -35,7 +36,7 @@ FluentQuery query = FluentJPA.SQL((Observation o) -> {
 This example summarizes all the syntactical scenarios:
 
 * Start with `aggregateBy()` and pass it an expression.
-* Optionally `FILTER()/WITHIN_GROUP()` (supported by PostgreSQL).
+* Optionally `FILTER()/WITHIN_GROUP()` (supported by PostgreSQL only).
 * Then call `OVER()` and pass it a window definition, which is created either:
   * by `PARTITION()` function.
   * by `ORDER()` function.
