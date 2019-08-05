@@ -10,7 +10,7 @@
 * [[Directives]]
 * [[Library]] <!-- including operators -->
 * [[Returning Results]]
-* [[JPA Repository]]
+* [[JPA Repositories]]
 
 **Examples**
 
