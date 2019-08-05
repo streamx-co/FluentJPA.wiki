@@ -1,6 +1,6 @@
 ## Purpose
 
-FluentJPA provides fluent API for writing type-safe Object Oriented SQL queries with JPA. See examples from the sidebar.
+FluentJPA provides fluent API for writing type-safe Object Oriented SQL queries with JPA. Follow examples from the sidebar.
 
 ## `FluentJPA.SQL()`
 
