@@ -2,7 +2,7 @@ CTE (Common Table Expression) is one of the less known SQL constructs, especiall
 
 Citing [essentialSQL](https://www.essentialsql.com/recursive-ctes-explained/): *In this article we explore recursive CTEs (Common Table Expressions). Recursive CTEs are special in the sense they are allowed to reference themselves! Because of this special ability, you can use recursive CTEs to **solve problems other queries cannot**. Recursive CTEs are really good at working with hierarchical data such as org charts for bill of materials*.
 
-As started in [[Fundamentals]], we continue writing tutorial samples with FluentJPA. We start examining non-recursive CTEs first (which eventually can be implemented using sub queries, but make the code much clearer). And then will examine recursive CTEs.
+As started in [[Fundamentals]], we continue writing tutorial samples with FluentJPA. We start examining non-recursive CTEs first (that make the code much simpler to read, but eventually can be implemented using sub queries). And then will examine recursive CTEs.
 
 ## [SQL Server CTE](http://www.sqlservertutorial.net/sql-server-basics/sql-server-cte/)
 
