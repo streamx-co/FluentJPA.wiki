@@ -70,7 +70,7 @@ Is not required in FluentJPA since Java has variables. Affects the produced SQL 
 
 ### byRef()
 
-Reference the CTE which will be declared later. Useful in cases where multiple CTEs are defined and one refers another. Since at the point of referral the referred CTE is not declared with WITH,this method should be used to avoid duplicate declaration. For example:
+Reference the CTE which will be WITHed later. Useful in cases where multiple CTEs are defined and one refers another. Since at the point of referral the referred CTE is not declared with WITH, this method should be used to avoid duplicate declaration. For example:
 
 ```java
 FluentQuery query = FluentJPA.SQL(() -> {
@@ -82,7 +82,7 @@ FluentQuery query = FluentJPA.SQL(() -> {
 
         SELECT(deptName, deptTotal);
         FROM(e, d);
-        WHERE(e.getDepartmentId() == d.getDepartmentId());
+        WHERE(e.getDepartment() == d);
         GROUP(BY(deptName));
     });
 
