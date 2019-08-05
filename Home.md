@@ -4,7 +4,7 @@ FluentJPA provides fluent API for writing type-safe Object Oriented SQL queries 
 
 ## SQL "library"
 
-To let you, a Java developer, write SQL in Java, SQL "API" must be declared in Java. We did that using Java [static functions](Setup#static-imports). As a result you enjoy the intellisense and compiler validation for the entire SQL! Function names always follow SQL names (UPPERCASE) and spaces are replaced with `_`. Most of common SQL syntax is probably familiar, but in case of any doubt, use your database vendor documentation. FluentJPA declares SQL API according to the standard, if your vendor does not implement some functionality, using it will fail in runtime.  
+To write SQL in Java, SQL "API" must be declared in Java. We did that using Java [static functions](Setup#static-imports). As a result you enjoy the intellisense and compiler validation for the entire SQL! Function names always follow SQL names (UPPERCASE) and spaces are replaced with `_`. Most of common SQL syntax is probably familiar, but in case of any doubt, use your database vendor documentation. FluentJPA declares SQL API according to the standard, if your vendor does not implement some functionality, using it will fail in runtime.  
 FluentJPA does not perform any logical validation of the statements you write. Much like Java compiler transforms Java to byte code, FluentJPA translates byte code to SQL and sends to execution.
 
 ## `FluentJPA.SQL()`
