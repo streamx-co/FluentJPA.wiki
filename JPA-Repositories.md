@@ -3,7 +3,8 @@ Integration of FluentJPA with Spring JPA Repositories is simple, since `FluentJP
 ```java
 // EntityManagerSupplier interface is provided by FluentJPA
 @Repository
-public interface PersonRepository extends CrudRepository<Person, Long>, EntityManagerSupplier {
+public interface PersonRepository extends CrudRepository<Person, Long>,
+                                          EntityManagerSupplier {
 
     default List<Person> getAllByName(String name) {
         FluentQuery query = FluentJPA.SQL((Person p) -> {
