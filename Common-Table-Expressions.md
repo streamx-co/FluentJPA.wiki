@@ -111,8 +111,9 @@ FluentQuery query = FluentJPA.SQL(() -> {
                                                Product p,
                                                Order o) -> {
         Integer catId = alias(p.getCategory().getId(), CTECategorySales::getCategoryId);
-        Float sales = alias(SUM(oi.getQuantity() * oi.getListPrice() * (1 - oi.getDiscount())),
-                CTECategorySales::getSales);
+        Float sales = alias(
+                       SUM(oi.getQuantity() * oi.getListPrice() * (1 - oi.getDiscount())),
+                       CTECategorySales::getSales);
 
         SELECT(catId, sales);
 
