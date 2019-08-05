@@ -265,7 +265,8 @@ FluentQuery query = FluentJPA.SQL(() -> {
                               .ON(it.getStaff() == staffSubordinate.getManager());
     });
 
-    // in SQL Server RECURSIVE modifier is not needed, in PostgreSQL it would be required
+    // in SQL Server or Oracle RECURSIVE modifier is not needed,
+    // in PostgreSQL it would be required
     WITH(org);
 
     SELECT(org);
