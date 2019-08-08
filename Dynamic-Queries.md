@@ -66,7 +66,7 @@ Function2<Person, Integer, Boolean> dynamicFilter =
         (p, i) -> getAgeFilter(filterByAge).apply(p, i) && p.isActive();
 ```
 
-Let's formalize:
+## Formal Guide
 
 1. The dynamic part should be supplied in the form of a Lambda.
 1. Lambda(s) must be **resolved before** the call to `FluentJPA.SQL()` (as shown in the example) and not inside it.
