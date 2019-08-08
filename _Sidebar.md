@@ -31,9 +31,10 @@
 * [[Common Table Expressions (WITH Clause)|Common Table Expressions]]
 * [[Window Functions (OVER Clause)|Window Functions]]
 
-**Extensibility**
+**Advanced Topics**
 
-* [[General|Extensibility]]
+* [[Dynamic Queries]]
+* [[Extensibility]]
 * [[Vendor Specific SQL]]
 
 **Licensing**
