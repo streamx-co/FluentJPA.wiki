@@ -20,7 +20,7 @@ public List<Person> getByNameAndAge(String name,
                                    int age,
                                    boolean filterByAge) {
 
-    // prepare dynamic filter befpre a call to FluentJPA.SQL()
+    // prepare dynamic filter before a call to FluentJPA.SQL()
     Function2<Person, Integer, Boolean> dynamicFilter = getAgeFilter(filterByAge);
 
     // build dynamic query
