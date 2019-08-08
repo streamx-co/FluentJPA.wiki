@@ -84,6 +84,7 @@ Function2<Person, Integer, Boolean> dynamicFilter =
 1. Parameters - the trickiest part. All (and only those) parameters that should be sent as part of the query to the database **must** be Lambda parameters. Let's understand it on `getAgeFilter()` example:
 
     * **Why the return type is `Function2<Person, Integer, Boolean>`?**
+    * The expression we need depends on `Person` and `age` parameters. And we also use `filterByAge` to decide which expression to take.
     * With `Person` argument it's clear - it's declared in the scope of SQL anyway, so getting it via a parameter is the easiest way to obtain it.
     * **What is the second `Integer` argument?** It's for `age` parameter. Since we want it to be sent to the database, it's a Lambda parameter as well.
     * **What about `filterByAge`? Should it be a Lambda parameter as well?** No, it's used for logic to build the query itself. We don't intend to send it to the database.
