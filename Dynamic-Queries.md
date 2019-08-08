@@ -21,7 +21,7 @@ public List<Person> getByNameAndAge(String name,
                                    boolean filterByAge) {
 
     // prepare dynamic filter before a call to FluentJPA.SQL()
-    Function2<Person, Integer, Boolean> dynamicFilter = getAgeFilter(filterByAge);
+    Function1<Person, Boolean> dynamicFilter = getAgeFilter(age, filterByAge);
 
     // build dynamic query
     FluentQuery query = FluentJPA.SQL((Person p) -> {
@@ -36,34 +36,51 @@ public List<Person> getByNameAndAge(String name,
 }
 
 @Local // required for inline Lambda, see below
-private Function2<Person, Integer, Boolean> getAgeFilter(boolean filterByAge) {
+private Function1<Person, Boolean> getAgeFilter(int age, boolean filterByAge) {
     if (filterByAge)
-        return (person, age) -> person.getAge() == age;
-        // this is injected     [ - - - - - - - - -> ]
+        return (person, age) -> person.getAge() == parameter(age);
+        // this is injected     [ - - - - - - - - - - - - - - -> ]
         // if filterByAge is true
 
-    return (x, y) -> true;
-// this is injected -^^^^
+    return Function1.FALSE();
+// this is injected -^^^^^^
 // if filterByAge is false
 }
 ```
 
-Lambdas can be easily composed:
+Lambdas can be easily composed in different ways (all options below produce the same result):
 
 ```java
-Function2<Person, Integer, Boolean> dynamicFilter = chain(getAgeFilter(filterByAge));
 
-private static Function2<Person, Integer, Boolean> 
-         chain(Function2<Person, Integer, Boolean> filter) {
-    return filter.or((p, i) -> p.isActive());
+// chaining
+Function1<Person, Boolean> dynamicFilter = chain(getAgeFilter(age, filterByAge));
+
+private static Function1<Person, Boolean>
+         chain(Function1<Person, Boolean> filter) {
+    return filter.or(p -> p.isActive());
 }
+
+// "fluent" style
+Function1<Person, Boolean> dynamicFilter = getAgeFilter(age, filterByAge)
+                                                    .or(Person::isActive);
+
+// full lambda style
+Function1<Person, Boolean> dynamicFilter = p ->
+                  getAgeFilter(age, filterByAge).apply(p) || p.isActive();
+
 ```
 
-Lambda can be created inline:
+In a loop composition:
 
 ```java
-Function2<Person, Integer, Boolean> dynamicFilter =
-        (p, i) -> getAgeFilter(filterByAge).apply(p, i) && p.isActive();
+private Function1<Person, Boolean> buildOr(List<String> likes) {
+    Function1<Person, Boolean> criteria = Function1.FALSE();
+
+    for (String like : likes)
+        criteria = criteria.or(p -> p.getName().matches(parameter(like)));
+
+    return criteria;
+}
 ```
 
 ## Formal Guide
@@ -74,19 +91,19 @@ Function2<Person, Integer, Boolean> dynamicFilter =
 1. If you mix "Java side" calls with SQL, like this:
 
     ```java
-    Function2<Person, Integer, Boolean> dynamicFilter =
-        //                  intended to be part of SQL  [ - - - - -> ]
-        (p, i) -> getAgeFilter(filterByAge).apply(p, i) && p.isActive();
-        //       [ - - - - - - - - - - -> ] intended for "local" evaluation
+    Function1<Person, Boolean> dynamicFilter =
+        //                 intended to be part of SQL  [ - - - - -> ]
+        p -> getAgeFilter(age, filterByAge).apply(p) || p.isActive();
+        //   [ - - - - - - - - - - - - -> ] intended for "local" evaluation
     ```
 
     Local (Java) side function must be annotated with `@Local`, like `getAgeFilter()` function. `@Local` annotation instructs FluentJPA to evaluate the function instead of translating it.
-1. Parameters - the trickiest part. All (and only those) parameters that should be sent as part of the query to the database **must** be Lambda parameters. Let's understand it on `getAgeFilter()` example:
+1. Parameters - the trickiest part. All query internal variables should be passed via Lambda arguments. All external parameters that should be sent as part of the query to the database **must** be sent using `parameter()` method. Let's understand it on `getAgeFilter()` example:
 
-    * **Why the return type is `Function2<Person, Integer, Boolean>`?**
+    * **Why the return type is `Function1<Person, Boolean>`?**
     * The expression we need depends on `Person` and `age` parameters. And we also use `filterByAge` to decide which expression to take.
-    * With `Person` argument it's clear - it's declared in the scope of SQL anyway, so getting it via a parameter is the easiest way to obtain it.
-    * **What is the second `Integer` argument?** It's for `age` parameter. Since we want it to be sent to the database, it's a Lambda parameter as well.
-    * **What about `filterByAge`? Should it be a Lambda parameter as well?** No, it's used for logic to build the query itself. We don't intend to send it to the database.
+    * `Person` is an *internal* variable, therefore is passed via Lambda argument.
+    * `age` is an external parameter that we want to be sent to the database, passed with `parameter()`.
+    * **What about `filterByAge`?** It's used for logic to build the query itself. We don't intend to send it to the database, therefore is used as usual.
 
     To review the generated query, call `FluentQuery.toString()`.

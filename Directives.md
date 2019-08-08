@@ -4,6 +4,7 @@ FluentJPA exposes several special methods to close semantic gaps between Java an
 * **alias()**: creates a column or table alias. See [detailed description](#alias).
 * **byRef()**: reference the CTE which will be declared later. See [detailed description](#byref).
 * **noAlias()**: by default FluentJPA always generates an alias for a table reference. In some very rare vendor cases this is forbidden (e.g. Oracle's multi table `INSERT`). This directive instructs processor to prevent automatic table aliasing: `noAlias(myTable);`
+* **parameter()**: register an argument as a query parameter. Is required for [[Dynamic Queries]], optional in other cases.
 * **recurseOn()**: specifies a table to recurse in recursive [[Common Table Expressions]].
 * **semicolon()**: generates an SQL block terminator - `;`.
 * **subQuery()**: creates a [[sub query|Sub Queries]].
