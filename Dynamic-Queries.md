@@ -53,7 +53,8 @@ Lambdas can be easily composed:
 ```java
 Function2<Person, Integer, Boolean> dynamicFilter = chain(getAgeFilter(filterByAge));
 
-private static Function2<Person, Integer, Boolean> chain(Function2<Person, Integer, Boolean> filter) {
+private static Function2<Person, Integer, Boolean> 
+         chain(Function2<Person, Integer, Boolean> filter) {
     return filter.or((p, i) -> p.isActive());
 }
 ```
