@@ -34,7 +34,7 @@
 
 * [[Dynamic Queries]]
 * [[Extensibility]]
-* [[Vendor Specific SQL|Vendor]]
+* [[Vendor Specific SQL]]
 
 **Licensing**
 
