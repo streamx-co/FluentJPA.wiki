@@ -1,4 +1,4 @@
-Out-of-the-box, FluentJPA provides mappings of extensions and vendor specific functionality for 4 most popular database vendors: Oracle, SQL Server, PostgreSQL and MySQL. Their specific functionality is declard in 4 classes (see [[Setup]]):
+Out-of-the-box FluentJPA provides mappings of extensions and vendor specific functionality for 4 most popular database vendors: Oracle, SQL Server, PostgreSQL and MySQL. Their specific functionality is declard in 4 classes (see [[Setup]]):
 
 * co.streamx.fluent.SQL.MySQL.SQL
 * co.streamx.fluent.SQL.Oracle.SQL
