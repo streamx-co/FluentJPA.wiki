@@ -1,6 +1,6 @@
 ## [PostgreSQL DELETE](http://www.postgresqltutorial.com/postgresql-delete/)
 
-Other basic clauses: [[SELECT:Fundamentals]], [[INSERT]], [[UPDATE]]
+Other basic clauses: [[SELECT|Fundamentals]], [[INSERT]], [[UPDATE]]
 
 ### `DELETE USING` statement
 
