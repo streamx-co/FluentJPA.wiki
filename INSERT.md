@@ -1,6 +1,6 @@
 ## [PostgreSQL INSERT](http://www.postgresqltutorial.com/postgresql-insert/)
 
-Other basic clauses: [[SELECT:Fundamentals]], [[UPDATE]], [[DELETE]]
+Other basic clauses: [[SELECT|Fundamentals]], [[UPDATE]], [[DELETE]]
 
 ### insert multiple rows
 
