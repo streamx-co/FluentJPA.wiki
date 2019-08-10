@@ -34,9 +34,9 @@
 
 * [[Dynamic Queries]]
 * [[Extensibility]]
-* [[Vendor Specific SQL]]
+* [[Vendor Specific SQL|Vendor]]
 
 **Licensing**
 
-* [[License Information]]
-* [[Commercial Usage]]
+* [[License Model]]
+* [Commercial Usage](https://fluentjpa.com)
