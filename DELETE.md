@@ -1,3 +1,5 @@
+Started in [[Fundamentals]], we continue writing tutorial samples with FluentJPA.
+
 ## [PostgreSQL DELETE](http://www.postgresqltutorial.com/postgresql-delete/)
 
 Other basic clauses: [[SELECT|Fundamentals]], [[INSERT]], [[UPDATE]]
