@@ -1,6 +1,6 @@
 ## [PostgreSQL UPDATE](http://www.postgresqltutorial.com/postgresql-update/)
 
-Other basic clauses: [[SELECT:Fundamentals]], [[INSERT]], [[DELETE]]
+Other basic clauses: [[SELECT|Fundamentals]], [[INSERT]], [[DELETE]]
 
 ### update join
 
