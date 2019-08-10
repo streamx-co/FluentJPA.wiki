@@ -1,4 +1,4 @@
-## Entity - SQL result set mapping
+### Entity - SQL result set mapping
 
 SQL query always returns a result set. Each result set has 0-N rows with same columns. When we write an SQL expression, we manipulate columns and filter (or combine) rows.
 
@@ -41,9 +41,11 @@ Note, we `SELECT()` from an instance, but the final result is a `List<>`.
 
 ## Entities & Tuples
 
-When a [DTO projection](https://vladmihalcea.com/the-best-way-to-map-a-projection-query-to-a-dto-with-jpa-and-hibernate/) is returned, we need a new type. See [entities & tuples](Entities-&-Tuples) for best practices to declare a new type.
+When we decide to not map a Table as `@Entity`, or a [DTO projection](https://vladmihalcea.com/the-best-way-to-map-a-projection-query-to-a-dto-with-jpa-and-hibernate/) is returned, we need a new type. In most case it will be annotated as `@Tuple`, see [entities & tuples](Entities-&-Tuples) for best practices and considerations when declaring new types.
 
-> **Note**, DTO projection can be also a result of a sub query!
+> **Note**, DTO projection can be also a result of a sub query. We may need a new type for them!
+>
+> In case the result is **returned to Java**, FluentJPA always performs the mapping, keeping the same experience for `@Tuple` and `@Entity` annotated types.
 
 ## Java Collection and `IN` operator
 

@@ -19,12 +19,11 @@
 
 **Basic SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) Statements**
 
-* [[Fundamentals]]
-* [[SELECT]]
+* [[SELECT|Fundamentals]]
 * [[INSERT]]
 * [[UPDATE]]
 * [[DELETE]]
-* [[MERGE]]
+<!-- * [[MERGE]] -->
 
 **Advanced SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) Statements**
 

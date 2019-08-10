@@ -4,6 +4,8 @@ Since we need to write a tutorial, we decided to not invent the whell and use an
 
 ## [PostgreSQL SELECT](http://www.postgresqltutorial.com/postgresql-select/)
 
+Other basic clauses: [[INSERT]], [[UPDATE]], [[DELETE]]
+
 ### Using `SELECT` statement to query data from multiple columns
 
 ```java
@@ -103,100 +105,5 @@ FluentJPA.SQL((Customer customer) -> {
     FROM(customer);
     GROUP(BY(store));
     HAVING(customerCount > 300);
-});
-```
-
-## [PostgreSQL INSERT](http://www.postgresqltutorial.com/postgresql-insert/)
-
-### insert multiple rows
-
-```java
-FluentQuery query = FluentJPA.SQL((Link link) -> {
-
-    INSERT().INTO(viewOf(link, Link::getUrl, Link::getName);
-    VALUES(row("http://www.google.com", "Google"),
-           row("http://www.yahoo.com", "Yahoo"),
-           row("http://www.bing.com", "Bing"));
-});
-```
-
-### insert date
-
-```java
-FluentQuery query = FluentJPA.SQL((Link link) -> {
-
-    INSERT().INTO(viewOf(link, Link::getUrl, Link::getName, Link::getLastUpdate));
-    VALUES(row("http://www.facebook.com", "Facebook", DATE.literal("2013-06-01")));
-});
-
-FluentQuery query = FluentJPA.SQL((Link link) -> {
-
-    INSERT().INTO(viewOf(link, Link::getUrl, Link::getName, Link::getLastUpdate));
-    VALUES(row("https://www.tumblr.com/", "Tumblr", DEFAULT()));
-});
-```
-
-### insert data from another table
-
-```java
-// same structure - derivation
-@Tuple
-@Table(name = "link_tmp")
-public static class LinkTmp extends Link {
-}
-
-FluentQuery query = FluentJPA.SQL((LinkTmp linkTmp,
-                                   Link link) -> {
-    INSERT().INTO(linkTmp);
-    SELECT(link);
-    FROM(link);
-    WHERE(link.getLastUpdate() != null);
-});
-```
-
-## [PostgreSQL UPDATE](http://www.postgresqltutorial.com/postgresql-update/)
-
-### update join
-
-```java
-FluentQuery query = FluentJPA.SQL((LinkTmp linkTmp,
-                                   Link link) -> {
-
-    UPDATE(linkTmp).SET(() -> {
-        linkTmp.setRel(link.getRel());
-        linkTmp.setDescription(link.getDescription());
-        linkTmp.setLastUpdate(link.getLastUpdate());
-    });
-    FROM(link);
-    WHERE(linkTmp.getId() == link.getId());
-});
-```
-
-## [PostgreSQL UPSERT](http://www.postgresqltutorial.com/postgresql-upsert/)
-
-### use UPDATE clause as the action of the INSERT statement
-
-```java
-FluentQuery query = FluentJPA.SQL((Customer cust) -> {
-
-    INSERT().INTO(viewOf(cust, Customer::getName, Customer::getEmail));
-    VALUES(row("Microsoft", "hotline@microsoft.com"));
-    ON_CONFLICT(Customer::getName).DO_UPDATE().SET(() -> {
-        Customer excluded = EXCLUDED();
-        cust.setEmail(excluded.getEmail() + ";" + cust.getEmail());
-    });
-});
-```
-
-## [PostgreSQL DELETE](http://www.postgresqltutorial.com/postgresql-delete/)
-
-### `DELETE USING` statement
-
-```java
-FluentQuery query = FluentJPA.SQL((LinkTmp linkTmp,
-                                   Link link) -> {
-
-    DELETE().FROM(link).USING(linkTmp);
-    WHERE(link.getId() == linkTmp.getId());
 });
 ```
