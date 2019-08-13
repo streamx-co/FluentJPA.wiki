@@ -28,7 +28,7 @@
 
 ### @ManyToMany
 
-Under the hood `@ManyToMany` is modeled with a hidden Join Table, which holds foreign keys to both sides of the relationship. Hiding the Join Table simplifies the Java side experience, but inability to work with Join Table in SQL prevents different scenarios on SQL side. FluentJPA philosophy is to provide a full access to SQL, therefore FluentJPA supplies a "virtual" `JoinTable` that "feels and behaves" exactly as if it was actually declared as an entity by the user. For example:
+Under the hood JPA models `@ManyToMany` with a hidden Join Table, which holds foreign keys to both sides of the relationship. Hiding the Join Table simplifies the Java side experience, but inability to work with Join Table in SQL prevents different scenarios on SQL side. FluentJPA philosophy is to provide a full access to SQL, therefore FluentJPA supplies a "virtual" `JoinTable` that "feels and behaves" exactly as if it was actually declared as an entity by the user. For example:
 
 ```java
 // In Customer class:
@@ -82,3 +82,7 @@ FluentJPA.SQL((Customer customer,
 ```
 
 > **Note**, at least one call to `joinBy()` must be in a query. This is how FluentJPA dynamically "learns" the association.
+
+### Enums
+
+Enums are fully supported in FluentJPA, both ordinal and string types. But what if you need access to the underlying typed value? Just call `name()` or `ordinal()`. And of course you can always `CAST()`.
