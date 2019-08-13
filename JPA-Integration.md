@@ -23,3 +23,62 @@
 
 > **Note**, most of common SQL syntax is probably familiar, but in case of any doubt, use your database vendor documentation. FluentJPA declares SQL API according to the standard, and if your vendor does not implement some functionality, using it will fail in runtime.  
 > FluentJPA does not perform any logical validation of the statements you write. Much like Java compiler transforms Java to byte code as is, FluentJPA translates this byte code to SQL.
+
+## Special Cases
+
+### @ManyToMany
+
+Under the hood `@ManyToMany` is modeled with a hidden Join Table, which holds foreign keys to both sides of the relationship. Hiding the Join Table simplifies the Java side experience, but inability to work with Join Table in SQL prevents different scenarios on SQL side. FluentJPA philosophy is to provide a full access to SQL, therefore FluentJPA supplies a "virtual" `JoinTable` that "feels and behaves" exactly as if it was actually declared as an entity by the user. For example:
+
+```java
+// In Customer class:
+
+@ManyToMany
+@JoinTable(name="CUST_PHONES")
+public Set<PhoneNumber> getPhones() { return phones; }
+
+// In PhoneNumber class:
+
+@ManyToMany(mappedBy="phones")
+public Set<Customer> getCustomers() { return customers; }
+```
+
+Then to count phone numbers per customer we can write:
+
+```java
+FluentJPA.SQL((Customer customer,
+                    PhoneNumber phoneNumber,
+                    JoinTable<Customer, PhoneNumber> custPhones) -> {
+// special interface ^^^^^^^ that behaves like a real entity
+
+        SELECT(COUNT(custPhones.getInverseJoined().getId()), ...);
+// we can access the JoinTable columns ^^^^^^^ in a type safe way
+
+        FROM(customer).JOIN(custPhones)
+                        .ON(custPhones.joinBy(customer.getPhones()))
+// method that generates the association ^^^^
+
+                        .JOIN(phoneNumber)
+                        .ON(custPhones.joinBy(phoneNumber.getCustomers()));
+        ...
+        GROUP(BY(customer));
+});
+```
+
+But for this task we actually don't need `PhoneNumber` entity at all! We can simplify:
+
+```java
+FluentJPA.SQL((Customer customer,
+               JoinTable<Customer, PhoneNumber> custPhones) -> {
+
+        SELECT(COUNT(custPhones.getInverseJoined().getId()), ...);
+        FROM(customer, custPhones);
+
+              WHERE(custPhones.joinBy(customer.getPhones()));
+// can be in a where condition ^^^^^^
+
+        GROUP(BY(customer));
+});
+```
+
+> **Note**, at least one call to `joinBy()` must be in a query. This is how FluentJPA dynamically "learns" the association.
