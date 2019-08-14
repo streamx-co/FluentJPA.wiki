@@ -81,6 +81,39 @@ FluentJPA.SQL((Customer customer,
 });
 ```
 
+Another interesting implication is that we can [[INSERT]] directly into the Join Table:
+
+```java
+FluentQuery query = FluentJPA.SQL((Student student,
+                                   JoinTable<Student, Course> coursesToStudents) -> {
+
+    // must "explain" the FluentJPA how to map, but then discard any produced SQL
+    discardSQL(coursesToStudents.joinBy(student.getLikedCourses()));
+
+    // use JoinTable as any normal Entity
+    INSERT().INTO(viewOf(coursesToStudents, jt -> jt.getJoined().getId(), jt -> jt.getInverseJoined().getId()));
+    VALUES(row(1, 2));
+});
+```
+
+Or filter the Join Table:
+
+```java
+int courseId = ...; //external parameter
+
+FluentQuery query = FluentJPA.SQL((Student student,
+                                   JoinTable<Student, Course> coursesToStudents) -> {
+
+    // must "explain" the FluentJPA how to map, but then discard any produced SQL
+    discardSQL(coursesToStudents.joinBy(student.getLikedCourses()));
+
+    // use JoinTable as any normal Entity
+    SELECT(coursesToStudents.getJoined().getId()); // SELECTs Student ids
+    FROM(coursesToStudents);
+    WHERE(coursesToStudents.getInverseJoined().getId() == courseId);
+});
+```
+
 > **Note**, at least one call to `joinBy()` must be in a query. This is how FluentJPA dynamically "learns" the association.
 
 ### Enums
