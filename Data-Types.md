@@ -21,9 +21,9 @@ FluentJPA aims support all the use cases and creates a **statically typed dynami
 1. Defines a `DataType<T>` interface:
 
 * `T` is the mapped Java type, e.g. `Integer`.
-* This interface defines `cast()` and `of()` (literal) methods, which both return `T` in Java and produce the right SQL during translation.
+* This interface defines `cast()` and `of()` (type literal) methods, which both return `T` in Java and produce the typed SQL during translation. Also there is a `raw()` method which outputs the expression as is, letting the Database to decide about the required conversion.
 
-> **SQL Server** does not support string literals. Use `cast()` method instead.
+> **SQL Server** does not support string literals. Use `cast()` or `raw()` methods instead.
 
 Per vendor there is DataTypes interface, containing declarations like these:<!-- TODO: link to DataTypes iface -->
 
