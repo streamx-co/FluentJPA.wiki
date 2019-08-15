@@ -22,7 +22,7 @@ FluentQuery query = FluentJPA.SQL((Link link) -> {
 FluentQuery query = FluentJPA.SQL((Link link) -> {
 
     INSERT().INTO(viewOf(link, Link::getUrl, Link::getName, Link::getLastUpdate));
-    VALUES(row("http://www.facebook.com", "Facebook", DATE.literal("2013-06-01")));
+    VALUES(row("http://www.facebook.com", "Facebook", DATE.of("2013-06-01")));
 });
 
 FluentQuery query = FluentJPA.SQL((Link link) -> {

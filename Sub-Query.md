@@ -85,8 +85,8 @@ FluentJPA.SQL((Inventory inv,
 
     SELECT(inv);
     FROM(inv).JOIN(rental).ON(rental.getInventory() == inv);
-    WHERE(BETWEEN(rental.getReturnDate(), DATE.literal("2005-05-29"), 
-                                          DATE.literal("2005-05-30")));
+    WHERE(BETWEEN(rental.getReturnDate(), DATE.of("2005-05-29"), 
+                                          DATE.of("2005-05-30")));
 });
 ```
 

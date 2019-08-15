@@ -21,7 +21,7 @@ FluentJPA aims support all the use cases and creates a **statically typed dynami
 1. Defines a `DataType<T>` interface:
 
 * `T` is the mapped Java type, e.g. `Integer`.
-* This interface defines `cast()` and `literal()` methods, which both return `T` in Java and produce the right SQL during translation.
+* This interface defines `cast()` and `of()` (literal) methods, which both return `T` in Java and produce the right SQL during translation.
 
 > **SQL Server** does not support string literals. Use `cast()` method instead.
 
@@ -65,4 +65,11 @@ FluentQuery query = FluentJPA.SQL((CrunchbaseCompany c) -> {
     WHERE(c.getFoundedAtClean() != null);
 
 });
+```
+
+Or
+
+```java
+SELECT DATE_ADD(c.getFoundedAt(), INTERVAL.of(1, TimeUnit.DAY)); // MySQL
+SELECT add(c.getFoundedAt(), INTERVAL.of(1, DatePart.WEEK)); // PostgreSQL
 ```
