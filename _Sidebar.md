@@ -30,6 +30,7 @@
 * [[Window Functions (OVER Clause)|Window Functions]]
 * [[Aggregate Expressions]]
 * [[MERGE]]
+* [[Temporal Tables]]
 
 **Advanced Topics**
 
