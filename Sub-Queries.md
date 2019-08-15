@@ -1,4 +1,4 @@
-> Probably the most important feature missing in JPA is Sub Query. We think that any serious SQL starts with them (just look [here](https://mode.com/sql-tutorial/sql-subqueries/) for few examples).
+> Probably the most important feature missing in JPA is Sub Query. We think that any serious SQL starts with them (just look [here](https://www.essentialsql.com/introduction-to-subqueries/) or [here](https://mode.com/sql-tutorial/sql-subqueries/) for few examples).
 
 Using sub queries in FluentJPA is simple. Create them in the same way as the "root" query and pass the Lambda to `subQuery()` directive:
 
