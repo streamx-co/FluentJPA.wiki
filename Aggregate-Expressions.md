@@ -18,5 +18,6 @@ SELECT(STRING_AGG(ALL(x.getA(), ",").ORDER(BY(x.getA()))));
 SELECT(STRING_AGG(DISTINCT(x.getA(), ",").ORDER(BY(x.getA()))));
 
 // second option
-SELECT(aggregateBy(LISTAGG(emp.getLastName(), "; ")).WITHIN_GROUP(ORDER(BY(em.getHireDate()))).AS("Employees"));
+SELECT(aggregateBy(LISTAGG(emp.getLastName(), "; "))
+                  .WITHIN_GROUP(ORDER(BY(em.getHireDate()))).AS("Employees"));
 ```
