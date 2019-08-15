@@ -36,7 +36,8 @@ private static SalesOrderDetail salesByProducts(String orderDate) {
 
         SELECT(product, orderQty);
         FROM(sod).JOIN(soh)
-                 .ON(sod.getSalesOrderID() == soh.getSalesOrderID() && soh.getOrderDate() == orderDate);
+                 .ON(sod.getSalesOrderID() == soh.getSalesOrderID()
+                  && soh.getOrderDate() == orderDate);
         GROUP(BY(product));
     });
 }
@@ -68,7 +69,8 @@ private static void trackNoInventory(Change change) {
 
     subQuery((ZeroInventory zi) -> {
 
-        INSERT().INTO(viewOf(zi, ZeroInventory::getDeletedProductID, ZeroInventory::getRemovedOnDate));
+        INSERT().INTO(viewOf(zi, ZeroInventory::getDeletedProductID,
+                                 ZeroInventory::getRemovedOnDate));
 
         SELECT(change.getProductID(), GETDATE());
         FROM(change);
