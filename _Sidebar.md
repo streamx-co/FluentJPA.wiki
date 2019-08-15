@@ -23,13 +23,13 @@
 * [[INSERT]]
 * [[UPDATE]]
 * [[DELETE]]
-<!-- * [[MERGE]] -->
 
 **Advanced SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) Statements**
 
 * [[Common Table Expressions (WITH Clause)|Common Table Expressions]]
 * [[Window Functions (OVER Clause)|Window Functions]]
 * [[Aggregate Expressions]]
+* [[MERGE]]
 
 **Advanced Topics**
 
