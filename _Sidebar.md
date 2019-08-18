@@ -22,6 +22,7 @@
 * [[SELECT|Fundamentals]]
 * [[INSERT]]
 * [[UPDATE]]
+* [[UPSERT]]
 * [[DELETE]]
 
 **Advanced SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) Statements**
