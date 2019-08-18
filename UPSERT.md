@@ -1,4 +1,4 @@
-`UPSERT` stands for `UPDATE` or `INSERT` in a single operation. In certain cases a record with a same unique key (not necessarily primary!), may already exist in the table. This is where `UPSERT` comes to the rescue. **SQL:2003** standard defines [[MERGE]] clause to handle it, but, unfortunately, not all vendors support it. Yet, the most popular provide some way to perform an `UPSERT`.Below are the examples for [[UPSERT#oracle|Oracle]], [[UPSERT#sql-server|SQL Server]], [[UPSERT#postgresql|PostgreSQL]], [[UPSERT#mysql|MySQL]].
+`UPSERT` stands for `UPDATE` or `INSERT` in a single operation. In certain cases a record with a same unique key (not necessarily primary!), may already exist in the table. This is where `UPSERT` comes to the rescue. **SQL:2003** standard defines [[MERGE]] clause to handle it, but, unfortunately, not all vendors support it. Yet, the most popular provide some way to perform an `UPSERT`.Below are the examples for [Oracle](UPSERT#oracle), [[UPSERT#sql-server|SQL Server]], [[UPSERT#postgresql|PostgreSQL]], [[UPSERT#mysql|MySQL]].
 
 Entity used:
 
