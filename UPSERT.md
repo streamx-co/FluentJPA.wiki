@@ -27,8 +27,8 @@ String newNotes = "test";
 FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
 
     // view is used for INSERT and alias
-    View<MemberTopic> targetView = viewOf(target, MemberTopic::getMember, MemberTopic::getTopic,
-                                                  MemberTopic::getNotes);
+    View<MemberTopic> targetView = viewOf(target, MemberTopic::getMember,
+                                                  MemberTopic::getTopic, MemberTopic::getNotes);
 
     // source is a sub query
     MemberTopic source = subQuery(() -> {
@@ -40,7 +40,8 @@ FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
     MERGE().INTO(target)
             .USING(source)
             // matching criteria
-            .ON(target.getMember() == source.getMember() && target.getTopic() == source.getTopic());
+            .ON(target.getMember() == source.getMember()
+             && target.getTopic() == source.getTopic());
 
     WHEN_MATCHED().THEN(() -> {
         MERGE_UPDATE().SET(() -> {
@@ -50,7 +51,8 @@ FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
     });
 
     // perform the INSERT
-    WHEN_NOT_MATCHED().THEN(MERGE_INSERT(targetView.columnNames(), VALUES(targetView.from(source))));
+    WHEN_NOT_MATCHED().THEN(MERGE_INSERT(targetView.columnNames(),
+                                         VALUES(targetView.from(source))));
 });
 ```
 
