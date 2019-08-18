@@ -95,7 +95,7 @@ FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
 
     // perform the INSERT
     WHEN_NOT_MATCHED().THEN(MERGE_INSERT(targetView.columnNames(),
-                            VALUES(targetView.from(source))));
+                                         VALUES(targetView.from(source))));
 });
 ```
 
