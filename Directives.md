@@ -113,8 +113,9 @@ Encapsulates column names list and operations on it. Used in [[INSERT]] amd [[ME
 
 ```java
 View<Link> viewOfLink = viewOf(link, Link::getUrl, Link::getName, Link::getLastUpdate);
-                        INSERT().INTO(viewOfLink);
-                        VALUES(viewOfLink.from(toInsert, DEFAULT()));
+
+INSERT().INTO(viewOfLink);
+VALUES(viewOfLink.from(toInsert, DEFAULT()));
 ```
 
 produces:
