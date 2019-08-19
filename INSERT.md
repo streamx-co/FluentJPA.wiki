@@ -24,11 +24,24 @@ FluentQuery query = FluentJPA.SQL((Link link) -> {
     INSERT().INTO(viewOf(link, Link::getUrl, Link::getName, Link::getLastUpdate));
     VALUES(row("http://www.facebook.com", "Facebook", DATE.of("2013-06-01")));
 });
+```
+
+### insert Object
+
+> If some fields should not be takes from the **object**, they should be put at the end of the view. Then they can be overridden:
+
+```java
+
+Link toInsert = ... //external parameter
 
 FluentQuery query = FluentJPA.SQL((Link link) -> {
 
-    INSERT().INTO(viewOf(link, Link::getUrl, Link::getName, Link::getLastUpdate));
-    VALUES(row("https://www.tumblr.com/", "Tumblr", DEFAULT()));
+    View<Link> viewOfLink = viewOf(link, Link::getUrl, Link::getName, Link::getLastUpdate);
+    INSERT().INTO(viewOfLink);
+    VALUES(viewOfLink.from(toInsert, DEFAULT()));
+    // overrides come at the end  ---^^^^^^^^^
+    // I.e. FluentJPA starts populating from the end,
+    // and rest of parameters "takes" from the entity (url and name in this example)
 });
 ```
 

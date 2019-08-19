@@ -10,7 +10,7 @@ FluentJPA exposes several special methods to close semantic gaps between Java an
 * **recurseOn()**: specifies a table to recurse in recursive [[Common Table Expressions]].
 * **semicolon()**: generates an SQL block terminator - `;`.
 * **subQuery()**: creates a [[sub query|Sub Queries]].
-* **viewOf()**: generates a column names list. Used mostly in `INSERT`. See [detailed description](#viewof).
+* **viewOf()**: generates a column names list. Used mostly in `INSERT` and `MERGE`. See [detailed description](#viewof).
 * **windowFrame()**: lets specify a window frame in [[Window Functions]].
 
 ## Selected Detailed Descriptions
@@ -109,15 +109,17 @@ FluentQuery query = FluentJPA.SQL(() -> {
 
 ### viewOf()
 
-Generates a column names list. Used mostly in `INSERT`:
+Encapsulates column names list and operations on it. Used in [[INSERT]] amd [[MERGE]]. E.g.:
 
 ```java
-INSERT().INTO(viewOf(zi, ZeroInventory::getDeletedProductID,
-                         ZeroInventory::getRemovedOnDate));
+View<Link> viewOfLink = viewOf(link, Link::getUrl, Link::getName, Link::getLastUpdate);
+                        INSERT().INTO(viewOfLink);
+                        VALUES(viewOfLink.from(toInsert, DEFAULT()));
 ```
 
 produces:
 
 ```SQL
-INSERT INTO Production.ZeroInventory (DeletedProductID, RemovedOnDate)
+INSERT   INTO  link AS t0 (url, name, last_update)  
+VALUES (?1, ?2, DEFAULT)
 ```
