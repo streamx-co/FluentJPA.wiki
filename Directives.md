@@ -10,6 +10,7 @@ FluentJPA exposes several special methods to close semantic gaps between Java an
 * **recurseOn()**: specifies a table to recurse in recursive [[Common Table Expressions]].
 * **semicolon()**: generates an SQL block terminator - `;`.
 * **subQuery()**: creates a [[sub query|Sub Queries]].
+* **sequence()**: creates a `SEQUENCE` in Oracle or SQL Server. See [detailed description](#sequence).
 * **viewOf()**: generates a column names list. Used mostly in `INSERT` and `MERGE`. See [detailed description](#viewof).
 * **windowFrame()**: lets specify a window frame in [[Window Functions]].
 
@@ -123,4 +124,21 @@ produces:
 ```SQL
 INSERT   INTO  link AS t0 (url, name, last_update)  
 VALUES (?1, ?2, DEFAULT)
+```
+
+### sequence()
+
+> Oracle and SQL Server only.
+
+If a shared sequence is used, it's recommended to declare it statically:
+
+```java
+public static final Sequence<Long> HibernateSequence = sequence("Hibernate");
+```
+
+then it can be used it a vendor specific way:
+
+```java
+HibernateSequence.NEXTVAL() // Oracle
+NEXT_VALUE_FOR(HibernateSequence).AS() // SQL Server. supports OVER clause
 ```

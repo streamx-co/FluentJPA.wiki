@@ -20,9 +20,7 @@ public static class MemberTopic {
 > Supports `MERGE`
 
 ```java
-int newMember = 0;
-int newTopic 110;
-String newNotes = "test";
+MemberTopic newTopic = ... // external parameter
 
 FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
 
@@ -33,7 +31,8 @@ FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
 
     // source is a sub query
     MemberTopic source = subQuery(() -> {
-        SELECT(targetView.alias(newMember, newTopic, newNotes));
+        // select and alias values in the view order
+        SELECT(targetView.fromAliased(newTopic));
         FROM(DUAL()); // The Oracle way
     });
 
@@ -62,9 +61,7 @@ FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
 > Supports `MERGE`
 
 ```java
-int newMember = 0;
-int newTopic 110;
-String newNotes = "test";
+MemberTopic newTopic = ... // external parameter
 
 FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
 
@@ -75,8 +72,8 @@ FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
 
     // source is a sub query
     MemberTopic source = subQuery(() -> {
-        // alias values in the view order
-        SELECT(targetView.alias(newMember, newTopic, newNotes));
+        // select and alias values in the view order
+        SELECT(targetView.fromAliased(newTopic));
     });
 
     // match new record with existing
