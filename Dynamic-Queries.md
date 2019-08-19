@@ -28,7 +28,7 @@ public List<Person> getByNameAndAge(String name,
         SELECT(p);
         FROM(p);
 
-        WHERE(p.getName() == name && dynamicFilter.apply(p, age));
+        WHERE(p.getName() == name && dynamicFilter.apply(p));
         // use filter  --------------^^^^^^^^^^^^
     });
 
@@ -38,7 +38,7 @@ public List<Person> getByNameAndAge(String name,
 @Local // required for inline Lambda, see below
 private Function1<Person, Boolean> getAgeFilter(int age, boolean filterByAge) {
     if (filterByAge)
-        return (person, age) -> person.getAge() == parameter(age);
+        return (person) -> person.getAge() == parameter(age);
         // this is injected     [ - - - - - - - - - - - - - - -> ]
         // if filterByAge is true
 
