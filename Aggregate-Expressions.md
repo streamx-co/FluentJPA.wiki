@@ -18,8 +18,8 @@ SELECT(STRING_AGG(ALL(x.getA(), ",").ORDER(BY(x.getA()))));
 SELECT(STRING_AGG(DISTINCT(x.getA(), ",").ORDER(BY(x.getA()))));
 
 // second option
-SELECT(aggregateBy(LISTAGG(emp.getLastName(), "; "))
-                  .WITHIN_GROUP(ORDER(BY(em.getHireDate()))).AS("Employees"));
+SELECT(alias(aggregateBy(LISTAGG(emp.getLastName(), "; "))
+                        .WITHIN_GROUP(ORDER(BY(em.getHireDate()))), "Employees"));
 ```
 
 <!-- source: https://stackoverflow.com/questions/40666324/how-to-translate-within-group-from-oracle-to-in-postgres -->
