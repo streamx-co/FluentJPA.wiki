@@ -2,7 +2,9 @@ FluentJPA exposes several special methods to close semantic gaps between Java an
 
 * **aggregateBy()**: entry point for [[Window Functions]].
 * **alias()**: creates a column or table alias. See [detailed description](#alias).
+* **aliasOf()**: Use previously created alias outside of `SELECT` to beautify the produced SQL. (Inside `SELECT` it's used automatically, where it actually has an effect).
 * **byRef()**: reference the CTE which will be declared later. See [detailed description](#byref).
+* **comment()**: generates an SQL comment (prefixed with `--`).
 * **discardSQL()**: discards any SQL produced by the passed statements. Used for dynamic mapping generation, e.g. [@ManyToMany](JPA-Integration#manytomany).
 * **injectSQL()**: includes the passed {@code sql} as is.
 * **noAlias()**: by default FluentJPA always generates an alias for a table reference. In some very rare vendor cases this is forbidden (e.g. Oracle's multi table `INSERT`). This directive instructs processor to prevent automatic table aliasing: `noAlias(myTable);`

@@ -17,7 +17,7 @@ Functions that can be called are either:
 
 ## Custom Functions and Variables
 
-Just works with a small constraint: functions must be either static or interface default. Once your function meets the [Java Language Support](#) standards above, you can have them as many as you want; call one another etc.  
+Just works with a small constraint: functions must be either static or interface default. Once your function meets the [[Java Language Support]] standards above, you can have them as many as you want; call one another etc.  
 Example (refactoring the [Builtin Mappings](#builtin-mappings)):
 
 ```java
