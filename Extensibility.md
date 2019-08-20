@@ -1,6 +1,6 @@
 ## Mapping Custom SQL Functions to Java
 
-[[Setup]] requires to add 2 dependencies, *fluent-jpa* and *sql-grammar*. *fluent-jpa* implements the [transpiler](https://en.wikipedia.org/wiki/Source-to-source_compiler), and *sql-grammar* declares all the SQL grammar. *fluent-jpa* does not depend on *sql-grammar* and knows nothing about it, the whole SQL is an "extension" for it. But how does it know what to do? There is another very small library *jpa-notations*, which declares just the annotations. So when *sql-grammar* declares a method, it's annotated with an appropriate annotation. Let's see an example (copied from the code):
+[[Setup]] requires to add 2 dependencies, *fluent-jpa* and *sql-grammar*. *fluent-jpa* implements the [transpiler](https://en.wikipedia.org/wiki/Source-to-source_compiler), and *sql-grammar* declares all the SQL grammar. *fluent-jpa* does not depend on *sql-grammar* and knows nothing about it, the whole SQL is an "extension" for it. But how does it know what to do? There is another very small library called *jpa-notations*, which declares just interfaces and annotations. When *sql-grammar* declares a method, it must be annotated with an appropriate annotation. Let's see an example (copied from the real code):
 
 ```java
 @Function(omitParentheses = true, parameterContext = ParameterContext.SELECT)

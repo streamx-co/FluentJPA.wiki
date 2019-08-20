@@ -91,7 +91,8 @@ FluentQuery query = FluentJPA.SQL((Student student,
     discardSQL(coursesToStudents.joinBy(student.getLikedCourses()));
 
     // use JoinTable as any normal Entity
-    INSERT().INTO(viewOf(coursesToStudents, jt -> jt.getJoined().getId(), jt -> jt.getInverseJoined().getId()));
+    INSERT().INTO(viewOf(coursesToStudents, jt -> jt.getJoined().getId(),
+                                            jt -> jt.getInverseJoined().getId()));
     VALUES(row(1, 2));
 });
 ```
