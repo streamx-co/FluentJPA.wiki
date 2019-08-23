@@ -50,7 +50,8 @@ GROUP(BY(film.getId()), BY(payment.getPaymentDate()));
 ORDER(BY(film.getTitle()), BY(payment.getPaymentDate()));
 
 // 2nd query
-SELECT(film.getTitle(), inventory.getStore().getId(), payment.getPaymentDate(), SUM(payment.getAmount()));
+SELECT(film.getTitle(), inventory.getStore().getId(), payment.getPaymentDate(),
+                                                      SUM(payment.getAmount()));
 FROM(film).JOIN(inventory)
         .ON(film == inventory.getFilm())
         .JOIN(rental)
