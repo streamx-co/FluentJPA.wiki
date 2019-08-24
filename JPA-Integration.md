@@ -1,3 +1,13 @@
+### FluentJPA:
+
+* Shares the same model (entities) JPA uses, so the user has just a single domain model.
+* Shares the same mappings, so the user does not not need to sync or cope with incompatibilities.
+* Shares the same context (EntityManager), so the user can mix Hibernate and FluentJPA queries freely since they run in the same context/transaction. Also Hibernate will correctly flush the context (if needed), invoke Listeners etc. Its full life cycle is kept.
+* Integrates with [[JPA Repositories]], so the same programming model can be kept.
+* Provides an alternative to [[Criteria API|Dynamic Queries]], so the user can create dynamic queries with JPA entities with fluent API.
+
+## Concept
+
 * JPA assumes that once the model is mapped, the user fully abstracts the database and works on Java classes level only. FluentJPA fully follows this concept. It reads all the JPA mapping annotations and generates correct Table and Column names, join associations, etc.
     For example, given 2 entities `Employee` and `Department` and a query like this:
 
