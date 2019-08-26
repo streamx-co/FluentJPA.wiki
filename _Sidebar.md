@@ -43,3 +43,4 @@
 
 * [[License Model]]
 * [Commercial Usage](https://fluentjpa.com)
+* [[License Setup]]
