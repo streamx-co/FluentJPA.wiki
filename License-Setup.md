@@ -7,7 +7,7 @@ After completing your purshase you will receive a mail similar to this:
 
 ![License File](licfile.PNG).
 
-You are done! When running FluentJPA will print a message like this:
+You are done! When running, FluentJPA will print a message like this:
 
 ```txt
 ##########################################################################
