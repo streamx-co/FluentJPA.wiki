@@ -38,19 +38,19 @@
 
 ### @ManyToMany
 
-Under the hood JPA models `@ManyToMany` with a hidden Join Table, which holds foreign keys to both sides of the relationship. Hiding the Join Table simplifies the Java side experience, but inability to work with Join Table in SQL prevents different scenarios on SQL side. FluentJPA philosophy is to provide a full access to SQL, therefore FluentJPA supplies a "virtual" `JoinTable` that "feels and behaves" exactly as if it was actually declared as an entity by the user. For example:
+Under the hood JPA models `@ManyToMany` with a hidden Join Table, which holds foreign keys to both sides of the relationship. Hiding the Join Table simplifies the Java side experience, but inability to work with Join Table in SQL prevents different scenarios on SQL side. FluentJPA philosophy is to provide a full access to SQL, therefore FluentJPA supplies a "virtual" `JoinTable` entity that "feels and behaves" exactly as if it was actually declared as an entity by the user. For example:
 
 ```java
 // In Customer class:
 
 @ManyToMany
 @JoinTable(name="CUST_PHONES")
-public Set<PhoneNumber> getPhones() { return phones; }
+private Set<PhoneNumber> phones;
 
 // In PhoneNumber class:
 
 @ManyToMany(mappedBy="phones")
-public Set<Customer> getCustomers() { return customers; }
+private Set<Customer> customers;
 ```
 
 Then to count phone numbers per customer we can write:
@@ -71,7 +71,7 @@ FluentJPA.SQL((Customer customer,
                         .JOIN(phoneNumber)
                         .ON(custPhones.join(phoneNumber, PhoneNumber::getCustomers));
         ...
-        GROUP(BY(customer));
+        GROUP(BY(customer.getId()));
 });
 ```
 
@@ -87,7 +87,7 @@ FluentJPA.SQL((Customer customer,
               WHERE(custPhones.join(customer, Customer::getPhones));
 // can be in a where condition ^^^^^^
 
-        GROUP(BY(customer));
+        GROUP(BY(customer.getId()));
 });
 ```
 
@@ -126,6 +126,50 @@ FluentQuery query = FluentJPA.SQL((Student student,
 ```
 
 > **Note**, at least one call to `join()` must be in a query. This is how FluentJPA dynamically "learns" the association.
+
+### @ElementCollection
+
+Under the hood JPA models `@ElementCollection` with a hidden Element Table, which holds foreign keys to owning entity and an embedded element. Hiding the Element Table simplifies the Java side experience, but inability to work with Element Table in SQL prevents different scenarios on SQL side. FluentJPA philosophy is to provide a full access to SQL, therefore FluentJPA supplies a "virtual" `ElementCollection` entity that "feels and behaves" exactly as if it was actually declared as an entity by the user. For example:
+
+```java
+// in Person class
+@ElementCollection  
+protected Set<String> nickNames = new HashSet();
+```
+
+To count nickname per person we can:
+
+```java
+FluentQuery query = FluentJPA.SQL((Person person,
+                                   ElementCollection<Person, String> userNicks) -> {
+                // special interface ^^^^^^^^^^^^ that behaves like a real entity
+
+          SELECT(COUNT(userNicks.getOwner().getId()));
+    // ElementCollection columns ^^^^^^^ can be accessed in a type safe way
+    // getOwner() is a foreign key to the Person entity
+
+    FROM(person).JOIN(userNicks).ON(userNicks.join(person, User::getNickNames));
+    //  method that generates the association ^^^^
+    ...
+    GROUP(BY(userNicks.getOwner().getId()));
+});
+```
+
+But for this task we actually don't need `Person` entity at all! We can simplify:
+
+```java
+FluentJPA.SQL((Person person,
+               ElementCollection<Person, String> userNicks) -> {
+
+    // must "explain" the FluentJPA how to map, but then discard any produced SQL
+    discardSQL(userNicks.join(person, User::getNickNames));
+
+    SELECT(COUNT(userNicks.getOwner().getId()));
+    FROM(userNicks);
+
+    GROUP(BY(userNicks.getOwner().getId()));
+});
+```
 
 ### Enums
 
