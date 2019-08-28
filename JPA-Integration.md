@@ -65,11 +65,11 @@ FluentJPA.SQL((Customer customer,
 // we can access the JoinTable columns ^^^^^^^ in a type safe way
 
         FROM(customer).JOIN(custPhones)
-                        .ON(custPhones.joinBy(customer.getPhones()))
-// method that generates the association ^^^^
+                        .ON(custPhones.join(customer, Customer::getPhones))
+// method that generates the association ^^
 
                         .JOIN(phoneNumber)
-                        .ON(custPhones.joinBy(phoneNumber.getCustomers()));
+                        .ON(custPhones.join(phoneNumber, PhoneNumber::getCustomers));
         ...
         GROUP(BY(customer));
 });
@@ -84,7 +84,7 @@ FluentJPA.SQL((Customer customer,
         SELECT(COUNT(custPhones.getInverseJoined().getId()), ...);
         FROM(customer, custPhones);
 
-              WHERE(custPhones.joinBy(customer.getPhones()));
+              WHERE(custPhones.join(customer, Customer::getPhones));
 // can be in a where condition ^^^^^^
 
         GROUP(BY(customer));
@@ -98,7 +98,7 @@ FluentQuery query = FluentJPA.SQL((Student student,
                                    JoinTable<Student, Course> coursesToStudents) -> {
 
     // must "explain" the FluentJPA how to map, but then discard any produced SQL
-    discardSQL(coursesToStudents.joinBy(student.getLikedCourses()));
+    discardSQL(coursesToStudents.join(student, Student::getLikedCourses));
 
     // use JoinTable as any normal Entity
     INSERT().INTO(viewOf(coursesToStudents, jt -> jt.getJoined().getId(),
@@ -116,7 +116,7 @@ FluentQuery query = FluentJPA.SQL((Student student,
                                    JoinTable<Student, Course> coursesToStudents) -> {
 
     // must "explain" the FluentJPA how to map, but then discard any produced SQL
-    discardSQL(coursesToStudents.joinBy(student.getLikedCourses()));
+    discardSQL(coursesToStudents.join(student, Student::getLikedCourses)));
 
     // use JoinTable as any normal Entity
     SELECT(coursesToStudents.getJoined().getId()); // SELECTs Student ids
@@ -125,7 +125,7 @@ FluentQuery query = FluentJPA.SQL((Student student,
 });
 ```
 
-> **Note**, at least one call to `joinBy()` must be in a query. This is how FluentJPA dynamically "learns" the association.
+> **Note**, at least one call to `join()` must be in a query. This is how FluentJPA dynamically "learns" the association.
 
 ### Enums
 
