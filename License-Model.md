@@ -10,7 +10,7 @@ AGPL is just like GPL, but more onerous. The GPL obligates you to distribute you
 
 Under the AGPL, you must release the complete source code for the application that is built with FluentJPA, even if that application is running on a network server for SaaS purposes.
 
-For licensing FluentJPA under alternate terms, so that you can use it without your own product becoming infected with the obligations of the AGPL, you should [[contact us||https://fluentjpa.com]] to purchase a [[commercial license|https://fluentjpa.com]]. [[Contact us|https://fluentjpa.com/contact]] to receive FluentJPA under the AGPLv3 license with a FLOSS exception.
+For licensing FluentJPA under alternate terms, so that you can use it without your own product becoming infected with the obligations of the AGPL, you should [[contact us|https://fluentjpa.com]] to purchase a commercial license. [[Contact us|https://fluentjpa.com/contact]] to receive FluentJPA under the AGPLv3 license with a FLOSS exception.
 
 When in doubt, keep this principle in mind: Unless you want to have all of the software you write be freely available to everyone, you should consider a commercial license. Further, if our software makes money for you, we would like to be paid too. Hence, our commercial license.
 
@@ -41,6 +41,10 @@ Specifically:
 ----------------
 
 ## Frequently asked Questions about the FluentJPA license
+
+### Can I see the text of the commercial license?
+
+> Commercial license has the terms of [GNU Lesser General Public License (LGPL)](https://www.gnu.org/licenses/lgpl-3.0.en.html). In other words, the project having a [valid commercial license](https://fluentjpa.com/pricing-faq), can use FluentJPA under LGPL license.
 
 ### What is the FluentJPA licensing model all about?
 
