@@ -42,10 +42,6 @@ Specifically:
 
 ## Frequently asked Questions about the FluentJPA license
 
-### Can I see the text of the commercial license?
-
-> Commercial license has the terms of [GNU Lesser General Public License (LGPL)](https://www.gnu.org/licenses/lgpl-3.0.en.html). In other words, the project having a [valid commercial license](https://fluentjpa.com/pricing-faq), can use FluentJPA under LGPL license.
-
 ### What is the FluentJPA licensing model all about?
 
 > FluentJPA uses a "dual licensing" business model. Under this model, developers may choose to use FluentJPA under the free software/Open Source GNU Affero General Public License (commonly known as the "AGPL") or under a commercial license.
@@ -57,6 +53,10 @@ Specifically:
 > FluentJPA offers a commercial license for organizations that do not want to make available to everyone the source code for their application. Commercial license customers get a commercially supported product with a level of assurance from Streamx LLC, without the requirement that their FluentJPA-based software must be "Open Sourced". Streamx LLC is able to provide a commercial license because it has full ownership of the FluentJPA code.
 >
 > FluentJPA's dual licensing increases freedom in two ways: first, it encourages the growth of free software by licensing FluentJPA under the AGPL; second, it makes it possible to use our software in situations where the AGPL is not applicable.
+
+### What are the terms of the commercial license?
+
+> Commercial license adds an exception to AGPL license and permits you to distribute the FluentJPA binaries with your software under the terms of your choice. Read the [exact terms](https://fluentjpa.com/license-terms).
 
 ### What do you mean by Dual Licensing?
 
