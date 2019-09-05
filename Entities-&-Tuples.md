@@ -51,7 +51,8 @@
                 ...
             });
 
-            return query.createQuery(getEntityManager(), CrunchbaseCompany.class).getResultList();
+            return query.createQuery(getEntityManager(),
+                                     CrunchbaseCompany.class).getResultList();
         }
     }
     ```
