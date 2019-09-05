@@ -50,6 +50,8 @@
                 CrunchbaseAcquisition acquisition = subQuery(...);
                 ...
             });
+
+            return query.createQuery(getEntityManager(), CrunchbaseCompany.class).getResultList();
         }
     }
     ```
