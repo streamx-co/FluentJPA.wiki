@@ -38,9 +38,8 @@ public List<Person> getByNameAndAge(String name,
 @Local // required for inline Lambda, see below
 private Function1<Person, Boolean> getAgeFilter(int age, boolean filterByAge) {
     if (filterByAge)
+        // is injected     [ - - - - - - - - - - - - - - ->]
         return (person) -> person.getAge() == parameter(age);
-        // this is injected     [ - - - - - - - - - - - - - - -> ]
-        // if filterByAge is true
 
     return Function1.FALSE();
 // this is injected -^^^^^^
