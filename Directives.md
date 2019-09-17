@@ -13,6 +13,7 @@ FluentJPA exposes several special methods to close semantic gaps between Java an
 * **semicolon()**: generates an SQL block terminator - `;`.
 * **subQuery()**: creates a [[sub query|Sub Queries]].
 * **sequence()**: creates a `SEQUENCE` in Oracle or SQL Server. See [detailed description](#sequence).
+* **varargs()**: Prepends an additional element to an existing `varargs` array. Useful for constructing varargs for [[Dynamic Queries]].
 * **viewOf()**: generates a column names list. Used mostly in `INSERT` and `MERGE`. See [detailed description](#viewof).
 * **windowFrame()**: lets specify a window frame in [[Window Functions]].
 
