@@ -70,16 +70,66 @@ Function1<Person, Boolean> dynamicFilter = p ->
 
 ```
 
-In a loop composition:
+### In a loop boolean composition:
 
 ```java
+List<Person> getByNameLike(List<String> likes) {
+
+    Function1<Person, Boolean> dynamicFilter = buildOr(likes);
+
+    FluentQuery query = FluentJPA.SQL((Person p) -> {
+        SELECT(p);
+        FROM(p);
+
+        WHERE(dynamicFilter.apply(p));
+    });
+
+    return query.createQuery(em, Person.class).getResultList();
+}
+
 private Function1<Person, Boolean> buildOr(List<String> likes) {
+    // for boolean 'OR' composition the seed must be FALSE
     Function1<Person, Boolean> criteria = Function1.FALSE();
 
     for (String like : likes)
+        // boolean (or/and) composition
         criteria = criteria.or(p -> p.getName().matches(parameter(like)));
 
     return criteria;
+}
+```
+
+### In a loop varargs composition:
+
+```java
+int insertMultiple(List<String> likes) {
+
+    // each record has int and String values.
+    // we want to insert a record per "like"
+    Function0<Record2<Integer, String>[]> arguments = buildVarargs(likes);
+
+    FluentQuery query = FluentJPA.SQL((NumberLetter nl) -> {
+        INSERT().INTO(nl);
+        VALUES(arguments.get());
+    });
+
+    return query.createQuery(em).executeUpdate();
+}
+
+private Function0<Record2<Integer, String>[]> buildVarargs(List<String> likes) {
+
+    // start with an empty array
+    Function0<Record2<Integer, String>[]> args = Function0.emptyArray();
+
+    int x = 0;
+    for (String like : likes) {
+        Function0<Record2<Integer, String>[]> arg = args;
+        int y = x++;
+        // varargs directive combines a new row with existing rows
+        args = () -> varargs(row(y, parameter(like)), arg.get());
+    }
+
+    return args;
 }
 ```
 
