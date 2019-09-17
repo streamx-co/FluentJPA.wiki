@@ -148,7 +148,7 @@ private Function0<Record2<Integer, String>[]> buildVarargs(List<String> likes) {
     ```
 
     Local (Java) side function must be annotated with `@Local`, like `getAgeFilter()` function. `@Local` annotation instructs FluentJPA to evaluate the function instead of translating it.
-1. Parameters - the trickiest part. All query internal variables should be passed via Lambda arguments. All external parameters that should be sent as part of the query to the database **must** be sent using `parameter()` method. Let's understand it on `getAgeFilter()` example:
+1. Parameters - the trickiest part. All query internal variables should be passed via Lambda arguments. All external parameters that should be sent as part of the query to the database **must** be set using `parameter()` method. Let's understand it by `getAgeFilter()` example:
 
     * **Why the return type is `Function1<Person, Boolean>`?**
     * The expression we need depends on `Person` and `age` parameters. And we also use `filterByAge` to decide which expression to take.
