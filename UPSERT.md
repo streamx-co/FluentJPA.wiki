@@ -5,7 +5,7 @@ Entity used:
 ```java
 @Tuple
 @Table(name = "member_topic")
-@Data
+@Data // lombok
 public static class MemberTopic {
     @Id
     private int Member;
@@ -28,7 +28,6 @@ FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
     View<MemberTopic> targetView = viewOf(target, MemberTopic::getMember,
                                                   MemberTopic::getTopic,
                                                   MemberTopic::getNotes);
-
     // source is a sub query
     MemberTopic source = subQuery(() -> {
         // select and alias values in the view order
@@ -37,8 +36,7 @@ FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
     });
 
     // match new record with existing
-    MERGE().INTO(target)
-            .USING(source)
+    MERGE().INTO(target).USING(source)
             // matching criteria
             .ON(target.getMember() == source.getMember()
              && target.getTopic() == source.getTopic());
@@ -54,6 +52,8 @@ FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
     WHEN_NOT_MATCHED().THEN(MERGE_INSERT(targetView.columnNames(),
                                          VALUES(targetView.from(source))));
 });
+
+query.createQuery(em).executeUpdate();
 ```
 
 ## SQL Server
@@ -69,7 +69,6 @@ FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
     View<MemberTopic> targetView = viewOf(target, MemberTopic::getMember,
                                                   MemberTopic::getTopic,
                                                   MemberTopic::getNotes);
-
     // source is a sub query
     MemberTopic source = subQuery(() -> {
         // select and alias values in the view order
@@ -77,8 +76,7 @@ FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
     });
 
     // match new record with existing
-    MERGE().INTO(target)
-            .USING(source)
+    MERGE().INTO(target).USING(source)
             // matching criteria
             .ON(target.getMember() == source.getMember()
              && target.getTopic() == source.getTopic());
@@ -94,6 +92,8 @@ FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
     WHEN_NOT_MATCHED().THEN(MERGE_INSERT(targetView.columnNames(),
                                          VALUES(targetView.from(source))));
 });
+
+query.createQuery(em).executeUpdate();
 ```
 
 ## PostgreSQL
@@ -112,6 +112,8 @@ FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
          target.setNotes(newNotes);
     });
 });
+
+query.createQuery(em).executeUpdate();
 ```
 
 ## MySQL
@@ -130,4 +132,6 @@ FluentQuery query = FluentJPA.SQL((MemberTopic target) -> {
          target.setNotes(newNotes);
     });
 });
+
+query.createQuery(em).executeUpdate();
 ```
