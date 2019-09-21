@@ -3,7 +3,7 @@
 * [[Introduction|Home]]
 * [[Setup]]
 * [[Data Types]]
-* [[Entities & Tuples|Entities-&-Tuples]]
+* [Entities & Tuples](Entities-&-Tuples)
 * [[Sub Queries]] <!-- * [First Query](FirstQuery) -->
 * [[JPA Integration]]
 * [[Java Language Support]]
