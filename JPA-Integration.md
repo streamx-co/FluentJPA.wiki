@@ -171,6 +171,58 @@ FluentJPA.SQL((Person person,
 });
 ```
 
+### Inheritance / Table split
+
+There are several option to model inheritance with JPA
+
+* [Single Table Inheritance](https://www.logicbig.com/tutorials/java-ee-tutorial/jpa/single-table-inheritance.html). In the database all the records are saved to the same table and differentiated by `@DiscriminatorValue`.
+* [Joined Subclass Inheritance](https://www.logicbig.com/tutorials/java-ee-tutorial/jpa/joined-table-inheritance.html). In the database the records are split by type to 2 tables and differentiated by `@DiscriminatorValue`.
+* [Table per Class Inheritance](https://www.logicbig.com/tutorials/java-ee-tutorial/jpa/table-per-class-inheritance.html). In the database there is a table per class.
+
+In addition there is an option to map an Entity to [multiple tables](https://en.wikibooks.org/wiki/Java_Persistence/Tables#Multiple_tables). This can be used for simple and derived entities (usually in "Table per Class Inheritance" cases).
+
+FluentJPA provides 2 constructs to handle all the cases:
+
+1. `PartialTable<>` - represents and additional table in any case of table split (Joined Subclass, Secondary Table).
+1. `typeOf()` - used to create a discriminator column/value filter.
+
+#### Examples:
+
+Assuming [Joined Subclass Inheritance](https://www.logicbig.com/tutorials/java-ee-tutorial/jpa/joined-table-inheritance.html):
+
+```java 
+FluentQuery query = FluentJPA.SQL((FullTimeEmployee e,
+                                   PartialTable<Employee> empEx) -> {
+
+    boolean condition = empEx.joined(e);
+
+    SELECT(empEx, e.getName(), e.getSalary());
+    FROM(e).JOIN(empEx).ON(condition);
+});
+
+// SELECT only FullTimeEmployee from Employee table:
+FluentQuery query = FluentJPA.SQL((Employee e) -> {
+
+    SELECT(e);
+    FROM(e);
+    // use discriminator to filter
+    WHERE(typeOf(e, FullTimeEmployee.class));
+});
+```
+
+Assuming there is a [multiple tables](https://en.wikibooks.org/wiki/Java_Persistence/Tables#Multiple_tables) mapping:
+
+```java
+FluentQuery query = FluentJPA.SQL((Employee e,
+                                   PartialTable<Employee> empEx) -> {
+
+    boolean condition = empEx.secondary(e);
+
+    SELECT(e, e.getYearsOfService(), e.getManager().getId());
+    FROM(u).JOIN(empEx).ON(condition);
+});
+```
+
 ### Enums
 
 Enums are fully supported in FluentJPA, both ordinal and string types. But what if you need access to the underlying typed value? Just call `name()` or `ordinal()`. And of course you can always `CAST()`.
