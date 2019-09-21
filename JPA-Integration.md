@@ -219,7 +219,7 @@ FluentQuery query = FluentJPA.SQL((Employee e,
     boolean condition = empEx.secondary(e);
 
     SELECT(e, e.getYearsOfService(), e.getManager().getId());
-    FROM(u).JOIN(empEx).ON(condition);
+    FROM(e).JOIN(empEx).ON(condition);
 });
 ```
 
