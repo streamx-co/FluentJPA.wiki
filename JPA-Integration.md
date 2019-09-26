@@ -190,7 +190,7 @@ FluentJPA provides 2 constructs to handle all the cases:
 
 Assuming [Joined Subclass Inheritance](https://www.logicbig.com/tutorials/java-ee-tutorial/jpa/joined-table-inheritance.html):
 
-```java 
+```java
 FluentQuery query = FluentJPA.SQL((FullTimeEmployee e,
                                    PartialTable<Employee> empEx) -> {
 
