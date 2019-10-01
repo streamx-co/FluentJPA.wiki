@@ -1,6 +1,4 @@
-Answering Lukas Eder [Reddit question](https://www.reddit.com/r/java/comments/ctu53m/fluentjpa_provides_fluent_api_for_writing/exr9g1t?utm_source=share&utm_medium=web2x): What are the benefits of FluentJPA over existing technologies? What problems does it solve?
-
-May be an example worth a thousand words. [Last year](https://youtu.be/XaC1rQZ_LKs) and [2 years ago](https://www.youtube.com/watch?v=wTPGW1PNy_Y) Lukas Eder has been laughing at the Devoxx stage on a poor Java developer. The developer was given a task of implementing a query and enhancing it over time. Then he compared efforts of a SQL developer, that received the same task and a Java developer. Below is what the SQL developer had to do:
+[Last year](https://youtu.be/XaC1rQZ_LKs) and [2 years ago](https://www.youtube.com/watch?v=wTPGW1PNy_Y) Lukas Eder has been laughing at the Devoxx stage on a poor Java developer. The developer was given a task of implementing a query and enhancing it over time. Then he compared efforts of a SQL developer, that received the same task and a Java developer. Below is what the SQL developer had to do:
 
 ```SQL
 -- 1st query
