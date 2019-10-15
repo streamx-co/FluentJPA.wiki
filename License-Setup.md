@@ -1,9 +1,7 @@
-After completing your purshase you will receive a mail similar to this:
+After completing your purshase you will receive a mail containing your Product key - `key.bin`.
 
-![Order Confirmation](OrderConfirmation.PNG).
-
-* Open your favorite editor and create a root resource named `fluent-jpa.lic`.
-* Copy received license into that file:
+* Download they key file and rename to `fluent-jpa.lic`.
+* Copy the license file into the root resource folder of your project:
 
 ![License File](licfile.PNG).
 
