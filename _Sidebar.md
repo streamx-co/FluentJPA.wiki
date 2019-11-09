@@ -41,6 +41,7 @@
 
 **Licensing**
 
-* [[License Model]]
+<!-- * [[License Model]] -->
+* [Licence Model](https://fluentjpa.com/pricing-faq)
 * [Commercial Usage](https://fluentjpa.com)
 * [[License Setup]]

@@ -11,7 +11,7 @@ You are done! When running, FluentJPA will print a message like this:
 ##########################################################################
 
 Thank you for using FluentJPA in the awesome 'My awesome project' project!
-Your quota is 100 queries. License expires at 2020-Aug-27.
+License expires at 2020-Aug-27.
 
 ##########################################################################
 ```
