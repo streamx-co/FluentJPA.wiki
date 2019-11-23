@@ -33,16 +33,18 @@ FluentQuery query = FluentJPA.SQL((Link link) -> {
 ```java
 
 Link toInsert = ... //external parameter
+int storeId = ... //external parameter
 
 FluentQuery query = FluentJPA.SQL((Link link) -> {
 
-    View<Link> viewOfLink = viewOf(link, Link::getUrl, Link::getName,
-                                                       Link::getLastUpdate);
+    View<Link> viewOfLink = viewOf(link, Link::getUrl, Link::getName, l -> l.getStore().getId(),
+                                                                           Link::getLastUpdate);
     INSERT().INTO(viewOfLink);
-    VALUES(viewOfLink.from(toInsert, DEFAULT()));
-    // overrides come at the end  ---^^^^^^^^^
+    VALUES(viewOfLink.from(toInsert, storeId, DEFAULT()));
+    // overrides come at the end  ---^^^^^^^^^^^^^^^^^^
     // I.e. FluentJPA starts populating from the end,
-    // and rest of parameters "takes" from the entity (url and name in this example)
+    // and rest of parameters "takes" from the entity
+    // (url and name in this example)
 });
 ```
 
