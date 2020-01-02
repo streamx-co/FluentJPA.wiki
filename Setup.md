@@ -41,7 +41,7 @@ Mapping between Java and SQL type system is not trivial. Please [[read|Data-Type
 
 ## Method Coloring
 
-For better readability it's possible to change coloring for SQL mapped methods in IDE (`SELECT`, `FROM`, etc). Try `RGB: 0,64,128` without *Italic* effect.
+For better readability it's possible to change coloring for SQL mapped methods in IDE (`SELECT`, `FROM`, etc). Try `RGB: 0,64,128` (`#004080`) without *Italic* effect.
 
 **Eclipse users**: Java > Editor > Syntax Coloring. Expand Java and change coloring for <u>*Static Method Invocations*</u> and <u>*Abstract Method Invocations*</u>.
 
