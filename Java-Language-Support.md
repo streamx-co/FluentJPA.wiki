@@ -3,7 +3,7 @@
 Most of syntax is supported. Easier to list what is not:
 
 * Conditional logic (`if` or `?:`) - use `CASE\WHEN` or `IIF` instead.
-* Loops (`for` or `while`). We understand it's a limitation in some cases. Working on a solution.
+* Loops (`for` or `while`), since there is no corresponding SQL construct. See [[Dynamic Queries]] for dynamic scenarios.
 * `switch` statement.
 * `try/catch/finally` constructs.
 * Some operators. FluentJPA translates most operators "as is", therefore if your database does not support e.g. `>>` operator, you cannot use it.
