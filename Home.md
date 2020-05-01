@@ -40,7 +40,7 @@ FluentJPA reads JPA annotations to map entities to SQL table names and propertie
 
 FluentJPA supports the entire **modern** SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) standard. In addition to SQL-92, where JPQL is stuck, it supports [SQL-99 Common Table Expressions](https://github.com/streamx-co/FluentJPA/wiki/Common-Table-Expressions) (`WITH` clause), [SQL-2003 Window Functions](https://github.com/streamx-co/FluentJPA/wiki/Window-Functions) (`OVER` clause), [SQL-2003 MERGE](https://github.com/streamx-co/FluentJPA/wiki/MERGE) (`UPSERT` clause), [Dynamic Queries](https://github.com/streamx-co/FluentJPA/wiki/Dynamic-Queries) without [Criteria API](https://en.wikibooks.org/wiki/Java_Persistence/Criteria) and many, many more.
 
-In addition to standard SQL, FluentJPA supports proprietary extensions provided by the 4 most popular databases, see [[static imports|Setup#static-imports]]. Follow links in **Basic/Advanced SQL DML Statements** from the sidebar to see examples.
+FluentJPA also supports proprietary SQL extensions provided by the 4 most popular databases, see [[static imports|Setup#static-imports]]. Follow links in **Basic/Advanced SQL DML Statements** from the sidebar to see examples.
 
 * All functions mapped to SQL counterparts follow SQL naming convention - capitals with underscores as delimiters. As a result your code looks like SQL, but *is* Java with intellisense and compiler validation!
 * All helper functions follow standard Java naming convention. They are either [[Library]] methods or [[Directives]].
