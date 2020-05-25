@@ -39,9 +39,9 @@
 * [[Extensibility]]
 * [[Vendor Specific SQL]]
 
-**Licensing**
+<!-- **Licensing** -->
 
 <!-- * [[License Model]] -->
-* [Licence Model](https://fluentjpa.com/pricing-faq)
+<!-- * [Licence Model](https://fluentjpa.com/pricing-faq)
 * [Commercial Usage](https://fluentjpa.com)
-* [[License Setup]]
+* [[License Setup]] -->
