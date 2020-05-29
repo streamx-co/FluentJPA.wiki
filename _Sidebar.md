@@ -20,7 +20,7 @@
 **Basic SQL [DML](https://en.wikipedia.org/wiki/Data_manipulation_language) Statements**
 
 * [[SELECT|Fundamentals]]
-* [[INSERT]]
+* [[INSERT (batch, bulk)|INSERT]]
 * [[UPDATE]]
 * [[UPSERT (MERGE)|UPSERT]]
 * [[DELETE]]

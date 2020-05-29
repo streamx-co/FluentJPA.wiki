@@ -9,10 +9,25 @@ Other basic clauses: [[SELECT|Fundamentals]], [[UPDATE]], [[DELETE]]
 ```java
 FluentQuery query = FluentJPA.SQL((Link link) -> {
 
-    INSERT().INTO(viewOf(link, Link::getUrl, Link::getName);
+    INSERT().INTO(viewOf(link, Link::getUrl, Link::getName));
     VALUES(row("http://www.google.com", "Google"),
            row("http://www.yahoo.com", "Yahoo"),
            row("http://www.bing.com", "Bing"));
+});
+```
+
+### batch insert
+
+```java
+List<Link> links = ... //external parameter
+
+FluentQuery query = FluentJPA.SQL((Link link) -> {
+
+    View<Link> viewOfLink = viewOf(link, Link::getUrl, Link::getName,
+                                         l -> l.getStore().getId());
+
+    INSERT().INTO(viewOfLink);
+    VALUES(viewOfLink.from(links));
 });
 ```
 
@@ -31,7 +46,6 @@ FluentQuery query = FluentJPA.SQL((Link link) -> {
 > If some fields should not be takes from the **object**, they should be put at the end of the view. Then they can be overridden:
 
 ```java
-
 Link toInsert = ... //external parameter
 int storeId = ... //external parameter
 
@@ -49,7 +63,7 @@ FluentQuery query = FluentJPA.SQL((Link link) -> {
 });
 ```
 
-### insert data from another table
+### insert data from another table (bulk insert)
 
 ```java
 // same structure - derivation
