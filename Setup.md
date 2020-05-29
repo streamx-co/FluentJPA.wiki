@@ -30,6 +30,10 @@ In addition, depending on your database vendor, one of those should be added as 
     > IJ users may add only co.streamx.fluent.SQL.SQL package and check the 'With Subpackages
 -->
 
+## [[Vendor Specific SQL]]
+
+By default, FluentJPA generates a "universal" SQL, working with all vendors. Thus calling `registerVendorCapabilities()` is optional, though recommended. Only when using vendor specific capabilities you are **required** to `registerVendorCapabilities()`, since otherwise the extensions might not work correctly.
+
 ## [Lombok](https://projectlombok.org)
 
 Follow the link above and proceed with provided install instructions.
