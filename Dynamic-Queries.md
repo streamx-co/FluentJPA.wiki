@@ -100,6 +100,8 @@ private Function1<Person, Boolean> buildOr(List<String> likes) {
 
 ### In a loop varargs composition:
 
+The common batch insert case is handled by the framework, see [[INSERT]]. Below is an advanced usage where full control over `List<>` to arguments conversion is required.
+
 ```java
 int insertMultiple(List<String> likes) {
 
