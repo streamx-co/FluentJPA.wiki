@@ -1,4 +1,4 @@
-Since we need to write a tutorial, we decided to not invent the whell and use an existing one. After all they make a good job reviewing SQL from the very basic to advanced functionality. We have chosen [PostgreSQL tutorial](http://www.postgresqltutorial.com) and wrote most interesting SQL samples from there in FluentJPA (skipping repeating stuff). So we suggest to open the original tutorial side-by-side and compare. Each topic below is a link to the relevant tutorial page; search the label above the sample. Have fun comparing!
+Since we need to write a tutorial, we decided to not invent the wheel and use an existing one. After all they make a good job reviewing SQL from the very basic to advanced functionality. We have chosen [PostgreSQL tutorial](http://www.postgresqltutorial.com) and wrote most interesting SQL samples from there in FluentJPA (skipping repeating stuff). So we suggest to open the original tutorial side-by-side and compare. Each topic below is a link to the relevant tutorial page; search the label above the sample. Have fun comparing!
 
 > JPA mappings (Model) is declared [here](PGTutorial-Model).
 
