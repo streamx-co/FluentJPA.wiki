@@ -2,7 +2,7 @@ If we need a dynamic query in JPA, the only option to do it is with [Criteria AP
 
 ## Solution
 
-FluentJPA is about writing SQL in Java. How do we make a Java code dynamic? Usually we think of a template with placeholders to inject the dynamic parts. For each dynamic part we will need a Lambda that will dynamically supply its content (logic). This is the approach FluentJPA takes. Let's see an example:
+FluentJPA is about writing SQL in Java. How do we make a Java logic dynamic? Usually, we think of a template with placeholders to inject the dynamic parts. For each dynamic part we will need a Lambda that will dynamically supply its content (logic). This is the approach FluentJPA takes. Let's see an example:
 
 ```java
 @Data
