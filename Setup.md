@@ -3,6 +3,16 @@
   [![Maven Central](https://img.shields.io/maven-central/v/co.streamx.fluent/fluent-jpa?label=fluent-jpa)](https://search.maven.org/search?q=g:%22co.streamx.fluent%22%20AND%20a:%22fluent-jpa%22) [![Maven Central](https://img.shields.io/maven-central/v/co.streamx.fluent/sql-grammar?label=sql-grammar)](https://search.maven.org/search?q=g:%22co.streamx.fluent%22%20AND%20a:%22sql-grammar%22)  
   (click the badge for details)
 
+## Targeting JRE 24+
+
+Internally, FluentJPA relies on the [ExTree library](https://central.sonatype.com/artifact/co.streamx.fluent/ex-tree) for reading and parsing method byte code and converting it to an [abstract syntax tree](https://en.wikipedia.org/wiki/Abstract_syntax_tree). Prior to JRE 24, ExTree used the [ASM library](https://asm.ow2.io/) for reading class files.
+
+JRE 24 introduced a new [ClassFile API](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/lang/classfile/package-summary.html) with a native capability for reading method class files.
+
+ExTree was updated to take advantage of the new API and introduced a "version split" to maintain backward compatibility. Version `2.8.4` runs on JRE <= 23 and uses ASM, while version `2.8.4-jre24` can run only on JRE 24+ and uses the new `ClassFile` API. Both versions have the same functionality.
+
+Currently, to run FluentJPA on JRE 24+, you must manually update the ExTree version to `2.8.4-jre24`.
+
 ## Static Imports
 
 *(FluentJPA makes an extensive usage of static functions, e.g. `SELECT`, `FROM`, etc. Importing them with static import makes the code look more concise and SQL-like)*
